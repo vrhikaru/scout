@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>童軍專科章筆試測驗 (個人衛生 / 社區公民)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap');
+        
+        /* --- Safari/iPad 畫面隱藏修正 --- */
+        .hidden { 
+            display: none !important; 
+        }
+
+        html, body { 
+            font-family: 'Noto+Sans+TC', sans-serif; 
+            background-color: #f0f4f0; 
+            -webkit-text-size-adjust: 100%; 
+            text-size-adjust: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* --- Safari/iPad 按鈕樣式與觸控修正 --- */
+        button, input {
+            -webkit-appearance: none !important;
+            appearance: none !important;
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+            cursor: pointer;
+        }
+        
+        @media (hover: none) {
+            .hover\:bg-green-50:hover { background-color: transparent !important; }
+            .hover\:bg-blue-50:hover { background-color: transparent !important; }
+            .hover\:bg-red-50:hover { background-color: transparent !important; }
+            .hover\:scale-105:hover { transform: none !important; }
+        }
+
+        .correct { color: #15803d !important; background-color: #dcfce7 !important; border-color: #15803d !important; font-weight: bold; }
+        .wrong { color: #b91c1c !important; background-color: #fee2e2 !important; border-color: #b91c1c !important; font-weight: bold; }
+        .selected { border: 2px solid #166534 !important; background-color: #f0fdf4 !important; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div id="app" class="max-w-3xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden mt-4">
+        
+        <!-- 首頁：選擇題庫 -->
+        <div id="start-screen" class="p-8 text-center">
+            <h1 class="text-2xl md:text-3xl font-bold text-green-800 mb-4">童軍專科章筆試測驗</h1>
+            <p class="text-gray-600 mb-8">請選擇您要測驗的科目，每次將隨機抽出 20 題：</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button onclick="window.quizManager.startQuiz('hygiene')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-8 rounded-xl shadow-md transition transform hover:scale-105">
+                    🏥 個人衛生專科章
+                </button>
+                <button onclick="window.quizManager.startQuiz('citizen')" class="bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-8 rounded-xl shadow-md transition transform hover:scale-105">
+                    🏘️ 社區公民專科章
+                </button>
+            </div>
+        </div>
+
+        <!-- 測驗畫面 -->
+        <div id="quiz-screen" class="hidden p-6">
+            <div class="flex justify-between items-center mb-6 border-b pb-4">
+                <span class="text-green-800 font-bold text-lg" id="quiz-title">測驗科目</span>
+                <span class="text-gray-600 font-bold">進度: <span id="progress-text" class="text-blue-600">0/20</span></span>
+            </div>
+            
+            <div id="questions-container" class="space-y-8">
+                <!-- 題目會由 JavaScript 動態生成在這裡 -->
+            </div>
+
+            <div class="mt-10 flex justify-center">
+                <button onclick="window.quizManager.submitQuiz()" class="bg-gray-800 hover:bg-black text-white font-bold py-3 px-10 rounded-lg shadow-md transition">
+                    📝 提交測驗對答案
+                </button>
+            </div>
+        </div>
+
+        <!-- 結果畫面 -->
+        <div id="result-screen" class="hidden p-8 text-center">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">測驗結束！</h2>
+            <p class="text-gray-500 mb-2">本次得分</p>
+            <div class="text-6xl font-black text-green-600 mb-4" id="final-score">0</div>
+            <p class="text-xl text-gray-700 mb-8" id="score-comment"></p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button onclick="window.quizManager.retryQuiz()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg shadow-md transition">
+                    🔄 再測一次本科目
+                </button>
+                <button onclick="location.reload()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 px-8 rounded-lg transition">
+                    🏠 回首頁選其他科目
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 載入題庫檔案 -->
+    <script src="questions.js"></script>
+
+    <script>
+        var QuizManager = function() {
+            this.currentBankId = null;
+            this.currentQuestions = [];
+            this.userAnswers = {};
+            this.isSubmitted = false;
+        };
+
+        QuizManager.prototype.startQuiz = function(bankId) {
+            this.currentBankId = bankId;
+            this.retryQuiz();
+        };
+
+        QuizManager.prototype.retryQuiz = function() {
+            this.isSubmitted = false;
+            this.userAnswers = {};
+            
+            var bank = questionBanks[this.currentBankId];
+            document.getElementById('quiz-title').innerText = bank.title;
+            
+            // 隨機抽取 20 題
+            var shuffled = bank.questions.slice().sort(function() { return 0.5 - Math.random(); });
+            this.currentQuestions = shuffled.slice(0, 20);
+            
+            // 切換畫面
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            
+            // 將按鈕顯示出來
+            document.querySelector('#quiz-screen .mt-10').classList.remove('hidden');
+
+            // 如果原本把結果區移到最上方了，把它搬回原位隱藏
+            var appDiv = document.getElementById('app');
+            var resultScreen = document.getElementById('result-screen');
+            appDiv.appendChild(resultScreen);
+            
+            this.renderQuestions();
+            window.scrollTo(0, 0);
+        };
+
+        QuizManager.prototype.renderQuestions = function() {
+            var container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            
+            for (var index = 0; index < this.currentQuestions.length; index++) {
+                var q = this.currentQuestions[index];
+                var qDiv = document.createElement('div');
+                qDiv.className = 'bg-gray-50 p-5 rounded-lg border border-gray-200 shadow-sm';
+                
+                var optionsHtml = '';
+                if (q.type === 'TF') {
+                    optionsHtml = 
+                        '<div class="flex gap-4 mt-4">' +
+                            '<button onclick="window.quizManager.selectAnswer(' + index + ', true)" id="q' + index + '-true" class="ans-btn flex-1 border-2 border-gray-300 rounded-lg px-4 py-3 text-lg transition">○ 正確</button>' +
+                            '<button onclick="window.quizManager.selectAnswer(' + index + ', false)" id="q' + index + '-false" class="ans-btn flex-1 border-2 border-gray-300 rounded-lg px-4 py-3 text-lg transition">╳ 錯誤</button>' +
+                        '</div>';
+                } else {
+                    optionsHtml = '<div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">';
+                    for (var oIdx = 0; oIdx < q.o.length; oIdx++) {
+                        optionsHtml += 
+                            '<button onclick="window.quizManager.selectAnswer(' + index + ', ' + oIdx + ')" id="q' + index + '-opt' + oIdx + '" class="ans-btn text-left border-2 border-gray-300 rounded-lg px-4 py-3 text-md transition">' +
+                                '(' + (oIdx + 1) + ') ' + q.o[oIdx] +
+                            '</button>';
+                    }
+                    optionsHtml += '</div>';
+                }
+
+                var typeLabel = q.type === 'TF' ? '是非' : '選擇';
+                qDiv.innerHTML = 
+                    '<p class="text-lg font-medium text-gray-800 leading-relaxed">' +
+                        '<span class="text-blue-600 font-bold mr-1">Q' + (index+1) + '.</span> ' +
+                        '<span class="text-sm bg-gray-200 text-gray-600 px-2 py-1 rounded mr-2">' + typeLabel + '</span>' +
+                        q.q +
+                    '</p>' +
+                    optionsHtml;
+                container.appendChild(qDiv);
+            }
+            this.updateProgress();
+        };
+
+        QuizManager.prototype.selectAnswer = function(qIdx, ans) {
+            if (this.isSubmitted) return;
+            this.userAnswers[qIdx] = ans;
+            
+            var targetId = typeof ans === 'boolean' ? 'q' + qIdx + '-' + ans : 'q' + qIdx + '-opt' + ans;
+            var parent = document.getElementById(targetId).parentElement;
+            
+            var buttons = parent.getElementsByClassName('ans-btn');
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove('selected');
+            }
+            
+            document.getElementById(targetId).classList.add('selected');
+            this.updateProgress();
+        };
+
+        QuizManager.prototype.updateProgress = function() {
+            var count = Object.keys(this.userAnswers).length;
+            var total = this.currentQuestions.length;
+            document.getElementById('progress-text').innerText = count + '/' + total;
+        };
+
+        QuizManager.prototype.submitQuiz = function() {
+            var total = this.currentQuestions.length;
+            if (Object.keys(this.userAnswers).length < total) {
+                if (!confirm('您還有題目未作答，確定要提早交卷嗎？')) return;
+            }
+
+            this.isSubmitted = true;
+            var score = 0;
+            var scorePerQuestion = 100 / total;
+
+            for (var index = 0; index < this.currentQuestions.length; index++) {
+                var q = this.currentQuestions[index];
+                var userAns = this.userAnswers[index];
+                var isCorrect = (userAns === q.a);
+                if (isCorrect) score += scorePerQuestion;
+
+                if (q.type === 'TF') {
+                    document.getElementById('q' + index + '-' + q.a).classList.add('correct');
+                    if (userAns !== undefined && !isCorrect) {
+                        document.getElementById('q' + index + '-' + userAns).classList.add('wrong');
+                    }
+                } else {
+                    document.getElementById('q' + index + '-opt' + q.a).classList.add('correct');
+                    if (userAns !== undefined && !isCorrect) {
+                        document.getElementById('q' + index + '-opt' + userAns).classList.add('wrong');
+                    }
+                }
+            }
+            this.showResult(Math.round(score));
+        };
+
+        QuizManager.prototype.showResult = function(score) {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            document.getElementById('final-score').innerText = score;
+            
+            var comment = "";
+            if (score >= 90) comment = "🥇 卓越表現！您已經完全掌握本科目！";
+            else if (score >= 70) comment = "🥈 優秀！繼續練習一定能通過考驗！";
+            else if (score >= 60) comment = "🥉 驚險及格，建議將錯誤的題目再複習幾次。";
+            else comment = "💪 再接再厲！往下捲動可以查看錯題解析。";
+            
+            document.getElementById('score-comment').innerText = comment;
+            
+            // 將結果區塊移至畫面上方
+            var appDiv = document.getElementById('app');
+            var resultScreen = document.getElementById('result-screen');
+            var quizScreen = document.getElementById('quiz-screen');
+            appDiv.insertBefore(resultScreen, quizScreen);
+            
+            quizScreen.classList.remove('hidden');
+            document.querySelector('#quiz-screen .mt-10').classList.add('hidden');
+            window.scrollTo(0, 0);
+        };
+
+        window.quizManager = new QuizManager();
+    </script>
+</body>
+</html>
