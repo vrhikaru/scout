@@ -48,3 +48,5 @@ python scripts/build_training_css.py
 瀏覽器驗證：`scripts/verify-site.cjs`，使用 Playwright 及本機 Chrome；可設定 `CHROME_PATH`。需要先啟動上述本機伺服器。涵蓋各題庫練習／計分／檢討、17 個進程入口、本機進度保留、資料篩選、附圖及行動版寬度。
 
 額外驗證：`scripts/verify-unified.cjs` 檢查導覽一致、舊網址、工具儲存與雙單位計分；`scripts/verify-responsive.cjs` 以 7 種手機／平板直橫向觸控模擬檢查版面與操作；`scripts/verify-morse.cjs` 檢查外站內嵌、SOS 翻譯與五個模式。這些腳本可用 `SCOUT_BASE` 指定正式站；實體裝置測試尚未進行。
+
+所有頁面共用相同主要導覽（首頁／考驗進程／筆試練習／參考資料）；捲動時保持可見，並調整手機、平板及橫向畫面的錨點預留空間。高級工具頁另保留麵包屑與高級考驗子導覽。

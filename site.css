@@ -4,3 +4,8 @@
 /* Finger-friendly controls on phones and tablets, including landscape. */
 @media(pointer:coarse){button,.site-header nav a,.training-subnav a,.tool-mode-link a{min-height:44px}.site-header nav a,.training-subnav a,.tool-mode-link a{display:inline-flex;align-items:center}.tabs{row-gap:8px}}
 @media(max-width:360px){.site-header{padding-left:16px;padding-right:16px}.site-header nav{gap:18px}.hero h1{font-size:24px}.level-tabs button{padding-left:13px;padding-right:13px}}
+/* Keep the same explicit home route visible on every page while scrolling. */
+.site-header{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line)}
+@media(max-height:500px) and (orientation:landscape){.site-header{padding-top:8px;padding-bottom:8px;flex-wrap:nowrap}.site-header .brand{font-size:14px;flex-shrink:0}.site-header .brand small{display:none}.site-header .brand-mark{font-size:27px}.site-header nav,.training-page .site-header nav{width:auto;gap:18px;font-size:12px}.site-header nav a{white-space:nowrap}}
+@media print{.site-header{position:static}}
+html{scroll-padding-top:115px}#specialty,#advanced-banks{scroll-margin-top:140px}@media(max-width:760px){html{scroll-padding-top:155px}}@media(max-height:500px) and (orientation:landscape){html{scroll-padding-top:85px}}
