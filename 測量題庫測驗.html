@@ -4,23 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>臺北市童軍會 高級考驗營估測筆試題庫</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="training.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap');
-        
-        .hidden { 
-            display: none !important; 
+
+        .hidden {
+            display: none !important;
         }
 
-        html, body { 
-            font-family: 'Noto+Sans+TC', sans-serif; 
-            background-color: #f0f4f0; 
-            -webkit-text-size-adjust: 100%; 
+        html, body {
+            font-family: 'Noto+Sans+TC', sans-serif;
+            background-color: #f0f4f0;
+            -webkit-text-size-adjust: 100%;
             text-size-adjust: 100%;
             margin: 0;
             padding: 0;
         }
-        
+
         button, input {
             -webkit-appearance: none !important;
             appearance: none !important;
@@ -28,7 +27,7 @@
             outline: none;
             cursor: pointer;
         }
-        
+
         @media (hover: none) {
             .hover\:bg-green-50:hover { background-color: transparent !important; }
             .hover\:bg-blue-50:hover { background-color: transparent !important; }
@@ -40,20 +39,23 @@
         .wrong { color: #b91c1c !important; background-color: #fee2e2 !important; border-color: #b91c1c !important; font-weight: bold; }
         .selected { border: 2px solid #166534 !important; background-color: #f0fdf4 !important; }
     </style>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="training-theme.css">
 </head>
-<body class="p-4 md:p-8">
-    <div id="app" class="max-w-3xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden mt-4">
-        
+<body class="training-page measure-page">
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">♧</span><span>童軍考驗準備站<small>SCOUT FIELD NOTES</small></span></a><nav aria-label="主要導覽"><a href="index.html#journey" class="active" aria-current="page">考驗進程</a><a href="quiz.html">筆試練習</a><a href="index.html#resources">參考資料</a></nav></header><div class="training-heading"><div class="breadcrumbs"><a href="index.html#journey">考驗進程</a><span>／</span><a href="advanced.html">高級考驗</a><span>／</span><span aria-current="page">估測筆試</span></div><p class="eyebrow">FIRST CLASS / ESTIMATION</p><h1>高級考驗・估測筆試</h1><p class="training-description">複習估測方法，再用你的永備尺走進野外實作。</p><nav class="training-subnav" aria-label="高級考驗準備"><a href="advanced.html">準備總覽</a><a href="quiz.html#advanced-banks">高級筆試題庫</a><a href="measure_quiz.html" class="active" aria-current="page">估測筆試</a><a href="estimation_tool.html">永備尺實作</a><a href="morse.html">訊號實作</a></nav></div>
+    <div class="training-shell"><div id="app" class="max-w-3xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden mt-4">
+
         <!-- Start Screen -->
         <div id="start-screen" class="p-8 text-center">
-            <h1 class="text-2xl md:text-3xl font-bold text-green-800 mb-4">高級考驗營估測筆試練習</h1>
+            <h2 class="text-2xl md:text-3xl font-bold text-green-800 mb-4">高級考驗營估測筆試練習</h2>
             <p class="text-gray-600 mb-8">請選擇您要進行的模式：</p>
             <div class="flex flex-col sm:flex-row justify-center gap-4">
                 <button onclick="window.quizManager.startPractice()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-md">
-                    📖 單題抽背練習
+                    單題抽背練習
                 </button>
                 <button onclick="window.quizManager.startQuiz()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-full shadow-md">
-                    📝 開始模擬測驗 (20題)
+                    開始模擬測驗 (20題)
                 </button>
             </div>
         </div>
@@ -64,7 +66,7 @@
                 <span class="text-blue-700 font-bold">練習模式</span>
                 <span class="text-gray-500 font-medium">已練習: <span id="practice-count">0</span> 題 | 答對: <span id="practice-correct" class="text-green-600">0</span> 題</span>
             </div>
-            
+
             <div id="practice-question-container" class="space-y-4">
                 <!-- 單題題目會產生在這裡 -->
             </div>
@@ -87,7 +89,7 @@
             <div class="flex justify-between items-center mb-6 border-b pb-4">
                 <span class="text-green-700 font-bold">進度: <span id="progress-text">0/20</span></span>
             </div>
-            
+
             <div id="questions-container" class="space-y-8">
                 <!-- 題目會產生在這裡 -->
             </div>
@@ -97,7 +99,7 @@
                     提交測驗
                 </button>
                 <button id="btn-back-result" onclick="window.quizManager.backToResult()" class="hidden bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-10 rounded-lg">
-                    🔙 返回成績板
+                    返回成績板
                 </button>
             </div>
         </div>
@@ -109,7 +111,7 @@
             <p class="text-xl text-gray-700 mb-6" id="score-comment"></p>
             <div class="flex flex-col sm:flex-row justify-center gap-4">
                 <button onclick="window.quizManager.reviewQuiz()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-8 rounded-lg">
-                    👀 查看解答
+                    查看解答
                 </button>
                 <button onclick="window.quizManager.startQuiz()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-8 rounded-lg">
                     再測一次
@@ -121,7 +123,9 @@
         </div>
     </div>
 
-    <script>
+    </div>
+    <footer><a class="brand" href="index.html">♧ 童軍考驗準備站</a><p>日行一善・準備・人生以服務為目的</p><span>自主練習與進程參考網站</span></footer>
+<script>
         var rawQuestions = [
             { type: 'TF', q: "一般面積測法是當土地面積不成方形時,可將其劃分為若干直角三角形,分別求出面積後,再行相加得出總面積。", a: true },
             { type: 'TF', q: "我國高級童軍的估測誤差規定不得超過15%。", a: false },
@@ -252,7 +256,7 @@
             this.currentQuestions = [];
             this.userAnswers = {};
             this.isSubmitted = false;
-            
+
             // 練習模式專用變數
             this.currentPracticeQuestion = null;
             this.practiceCount = 0;
@@ -286,24 +290,24 @@
             this.isPracticeAnswered = false;
             document.getElementById('practice-feedback').classList.add('hidden');
             document.getElementById('btn-next-practice').classList.add('hidden');
-            
+
             var randomIndex = Math.floor(Math.random() * rawQuestions.length);
             this.currentPracticeQuestion = rawQuestions[randomIndex];
-            
+
             this.renderPracticeQuestion();
         };
 
         QuizManager.prototype.renderPracticeQuestion = function() {
             var container = document.getElementById('practice-question-container');
             container.innerHTML = '';
-            
+
             var q = this.currentPracticeQuestion;
             var qDiv = document.createElement('div');
             qDiv.className = 'bg-gray-50 p-6 rounded-lg border border-gray-200 shadow-sm';
-            
+
             var optionsHtml = '';
             if (q.type === 'TF') {
-                optionsHtml = 
+                optionsHtml =
                     '<div class="flex gap-4 mt-4">' +
                         '<button onclick="window.quizManager.selectPracticeAnswer(true)" id="p-opt-true" class="p-ans-btn flex-1 border-2 border-gray-300 rounded-lg px-6 py-4 text-lg">○ 正確</button>' +
                         '<button onclick="window.quizManager.selectPracticeAnswer(false)" id="p-opt-false" class="p-ans-btn flex-1 border-2 border-gray-300 rounded-lg px-6 py-4 text-lg">╳ 錯誤</button>' +
@@ -311,7 +315,7 @@
             } else {
                 optionsHtml = '<div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">';
                 for (var oIdx = 0; oIdx < q.o.length; oIdx++) {
-                    optionsHtml += 
+                    optionsHtml +=
                         '<button onclick="window.quizManager.selectPracticeAnswer(' + oIdx + ')" id="p-opt-' + oIdx + '" class="p-ans-btn text-left border-2 border-gray-300 rounded-lg px-4 py-3 text-lg">' +
                             '(' + (oIdx + 1) + ') ' + q.o[oIdx] +
                         '</button>';
@@ -320,30 +324,30 @@
             }
 
             var typeLabel = q.type === 'TF' ? '是非' : '選擇';
-            qDiv.innerHTML = 
-                '<p class="text-xl font-medium mb-2"><span class="text-blue-600 font-bold">[' + typeLabel + '題]</span></p>' + 
-                '<p class="text-lg text-gray-800 leading-relaxed">' + q.q + '</p>' + 
+            qDiv.innerHTML =
+                '<p class="text-xl font-medium mb-2"><span class="text-blue-600 font-bold">[' + typeLabel + '題]</span></p>' +
+                '<p class="text-lg text-gray-800 leading-relaxed">' + q.q + '</p>' +
                 optionsHtml;
-                
+
             container.appendChild(qDiv);
         };
 
         QuizManager.prototype.selectPracticeAnswer = function(ans) {
-            if (this.isPracticeAnswered) return; 
+            if (this.isPracticeAnswered) return;
             this.isPracticeAnswered = true;
             this.practiceCount++;
-            
+
             var q = this.currentPracticeQuestion;
             var isCorrect = (ans === q.a);
-            
+
             if (isCorrect) {
                 this.practiceCorrect++;
             }
             this.updatePracticeStats();
-            
+
             var feedbackBox = document.getElementById('practice-feedback');
             feedbackBox.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800');
-            
+
             if (q.type === 'TF') {
                 document.getElementById('p-opt-' + q.a).classList.add('correct');
                 if (!isCorrect) document.getElementById('p-opt-' + ans).classList.add('wrong');
@@ -360,7 +364,7 @@
                 var correctText = q.type === 'TF' ? (q.a ? "○ 正確" : "╳ 錯誤") : "(" + (q.a + 1) + ") " + q.o[q.a];
                 feedbackBox.innerHTML = "❌ 答錯了！<br>正確答案是：<span class='text-black font-black'>" + correctText + "</span>";
             }
-            
+
             document.getElementById('btn-next-practice').classList.remove('hidden');
         };
 
@@ -382,17 +386,17 @@
         QuizManager.prototype.startQuiz = function() {
             this.isSubmitted = false;
             this.userAnswers = {};
-            
+
             var shuffled = rawQuestions.slice().sort(function() { return 0.5 - Math.random(); });
             this.currentQuestions = shuffled.slice(0, 20);
-            
+
             // 重置按鈕狀態
             document.getElementById('btn-submit-quiz').classList.remove('hidden');
             document.getElementById('btn-back-result').classList.add('hidden');
 
             this.hideAllScreens();
             document.getElementById('quiz-screen').classList.remove('hidden');
-            
+
             this.renderQuestions();
             window.scrollTo(0, 0);
         };
@@ -400,15 +404,15 @@
         QuizManager.prototype.renderQuestions = function() {
             var container = document.getElementById('questions-container');
             container.innerHTML = '';
-            
+
             for (var index = 0; index < this.currentQuestions.length; index++) {
                 var q = this.currentQuestions[index];
                 var qDiv = document.createElement('div');
                 qDiv.className = 'bg-gray-50 p-4 rounded-lg border border-gray-200';
-                
+
                 var optionsHtml = '';
                 if (q.type === 'TF') {
-                    optionsHtml = 
+                    optionsHtml =
                         '<div class="flex gap-4 mt-3">' +
                             '<button onclick="window.quizManager.selectAnswer(' + index + ', true)" id="q' + index + '-true" class="ans-btn border-2 border-gray-300 rounded-lg px-6 py-2">○ 正確</button>' +
                             '<button onclick="window.quizManager.selectAnswer(' + index + ', false)" id="q' + index + '-false" class="ans-btn border-2 border-gray-300 rounded-lg px-6 py-2">╳ 錯誤</button>' +
@@ -416,7 +420,7 @@
                 } else {
                     optionsHtml = '<div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">';
                     for (var oIdx = 0; oIdx < q.o.length; oIdx++) {
-                        optionsHtml += 
+                        optionsHtml +=
                             '<button onclick="window.quizManager.selectAnswer(' + index + ', ' + oIdx + ')" id="q' + index + '-opt' + oIdx + '" class="ans-btn text-left border-2 border-gray-300 rounded-lg px-4 py-2">' +
                                 '(' + (oIdx + 1) + ') ' + q.o[oIdx] +
                             '</button>';
@@ -425,8 +429,8 @@
                 }
 
                 var typeLabel = q.type === 'TF' ? '是非' : '選擇';
-                qDiv.innerHTML = 
-                    '<p class="text-lg font-medium"><span class="text-green-600">Q' + (index+1) + '.</span> [' + typeLabel + '] ' + q.q + '</p>' + 
+                qDiv.innerHTML =
+                    '<p class="text-lg font-medium"><span class="text-green-600">Q' + (index+1) + '.</span> [' + typeLabel + '] ' + q.q + '</p>' +
                     optionsHtml;
                 container.appendChild(qDiv);
             }
@@ -436,16 +440,16 @@
         QuizManager.prototype.selectAnswer = function(qIdx, ans) {
             if (this.isSubmitted) return;
             this.userAnswers[qIdx] = ans;
-            
-            var parentElement = document.getElementById('q' + qIdx + '-opt0') 
-                ? document.getElementById('q' + qIdx + '-opt0').parentElement 
+
+            var parentElement = document.getElementById('q' + qIdx + '-opt0')
+                ? document.getElementById('q' + qIdx + '-opt0').parentElement
                 : document.getElementById('q' + qIdx + '-true').parentElement;
-            
+
             var buttons = parentElement.getElementsByClassName('ans-btn');
             for (var i = 0; i < buttons.length; i++) {
                 buttons[i].classList.remove('selected', 'bg-green-50');
             }
-            
+
             var targetId = typeof ans === 'boolean' ? 'q' + qIdx + '-' + ans : 'q' + qIdx + '-opt' + ans;
             document.getElementById(targetId).classList.add('selected', 'bg-green-50');
             this.updateProgress();
@@ -474,7 +478,7 @@
                 if (q.type === 'TF') {
                     var trueBtn = document.getElementById('q' + index + '-true');
                     var falseBtn = document.getElementById('q' + index + '-false');
-                    
+
                     if (q.a === true) trueBtn.classList.add('correct');
                     else falseBtn.classList.add('correct');
 
@@ -497,13 +501,13 @@
             this.hideAllScreens();
             document.getElementById('result-screen').classList.remove('hidden');
             document.getElementById('final-score').innerText = score;
-            
+
             var comment = "";
             if (score >= 90) comment = "卓越！您已經完全掌握了估測要領！";
             else if (score >= 70) comment = "優秀！繼續練習，您一定能通過考核！";
             else if (score >= 60) comment = "及格邊緣，建議再多看幾次題庫喔。";
             else comment = "再接再厲！童軍講求實事求是，多練習就會進步。";
-            
+
             document.getElementById('score-comment').innerText = comment;
             window.scrollTo(0, 0);
         };
@@ -512,7 +516,7 @@
         QuizManager.prototype.reviewQuiz = function() {
             this.hideAllScreens();
             document.getElementById('quiz-screen').classList.remove('hidden');
-            
+
             // 隱藏提交按鈕，顯示返回按鈕
             document.getElementById('btn-submit-quiz').classList.add('hidden');
             document.getElementById('btn-back-result').classList.remove('hidden');

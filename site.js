@@ -26,6 +26,7 @@ const summaries = {
 };
 const subjects=[['group','群體生活','♧'],['observation','觀察','◉'],['signals','訊號','⚑'],['firstAid','急救','＋'],['knots','結繩','∞'],['camping','露營','⌂'],['estimation','估測','↔'],['mapping','製圖','◇'],['information','資訊處理','⌘'],['hygiene','個人衛生','✧'],['citizen','社區公民','▦']];
 const resourceData=[
+ ['術科工具','童軍摩斯密碼練習器','高級訊號・翻譯、學習、測驗與發報','https://vrhikaru.github.io/morse-practice/'],
  ['官方標準','各級童軍進程','童軍總會・階段與級別','https://www.scout.org.tw/autopage/70/471'],
  ['官方標準','進程合格標準總入口','童軍總會・各階段及專科章文件','https://www.scout.org.tw/autopage/70/466'],
  ['官方標準','童軍／行義童軍完整訓練進程','112 年修正・初級至國花級',STANDARD],
@@ -63,11 +64,11 @@ function renderJourney(){const {family,level}=current();
  $('standard-link').href=family.source;
  $('requirements').replaceChildren(...sectionsOf(level).map(section=>{const row=element('div','requirement'),label=element('label'),input=element('input');input.type='checkbox';const key=family.id+':'+level.id+':'+section.id;input.checked=saved[key]===true;input.onchange=()=>{saved[key]=input.checked;save();progress();};label.append(input,element('span','',section.title));const details=element('details'),summary=element('summary','',level.sections?'查看標準內容':'查看準備說明');details.append(summary,element('pre','',section.text));row.append(label,details);return row;}));
  const rec=$('recommended-practice');rec.replaceChildren();
- if(family.id==='scouts'&&levelId==='first'){$('practice-description').textContent='先從一科開始，練習高級考驗題庫。筆試之後，記得安排術科與行前作業。';const a=element('a','button','開始高級題庫練習 ↗');a.href='quiz.html?bank=group';rec.append(a);}
+ if(family.id==='scouts'&&levelId==='first'){$('practice-description').textContent='先從一科開始，練習高級考驗題庫。筆試之後，記得安排術科與行前作業。';const a=element('a','button','進入高級考驗準備 ↗');a.href='advanced.html';rec.append(a);}
  else if(family.id==='scouts'&&['lion','wall','flower'].includes(levelId)){$('practice-description').textContent='依級別整理專科章、服務與活動紀錄。站內有個人衛生及社區公民筆試可輔助複習。';const a=element('a','button','前往專科章練習 ↗');a.href='quiz.html#specialty';rec.append(a);}
  else {$('practice-description').textContent='這個級別目前提供進程準備重點與官方標準。先和小隊長或服務員安排適合的實作練習。';rec.append(external(family.source,'查閱這個階段的官方標準 ↗'));}
- const reference=element('a','text-link','查閱術科與行前作業 ↓');reference.href='#resources';rec.append(reference);progress();
+ const reference=element('a','text-link','查閱術科與行前作業 ↓');reference.href=(family.id==='scouts'&&levelId==='first')?'advanced.html#fieldwork':'#resources';rec.append(reference);progress();
 }
 $('subject-grid').replaceChildren(...subjects.map(([id,name,icon])=>{const bank=questionBanks[id],a=element('a','subject-card');a.href='quiz.html?bank='+id;a.append(element('span','subject-icon',icon));const text=element('div');text.append(element('h3','',name),element('p','',bank.questions.length+' 題 · '+(bank.source?'高級考驗':'專科章')));a.append(text,element('span','','↗'));return a;}));
-function renderResources(category='全部'){$('resource-filters').replaceChildren(...['全部','官方標準','營隊文件','行前作業','術科評分','筆試原檔'].map(c=>{const b=element('button','',c);b.type='button';b.setAttribute('aria-pressed',c===category);b.onclick=()=>renderResources(c);return b;}));$('resource-list').replaceChildren(...resourceData.filter(r=>category==='全部'||r[0]===category).map(([type,title,description,url])=>{const a=external(url,'','resource-row');a.append(element('span','file-label',type));const t=element('div');t.append(element('strong','',title),element('small','',description));a.append(t,element('span','arrow','↗'));return a;}));}
+function renderResources(category='全部'){$('resource-filters').replaceChildren(...['全部','官方標準','營隊文件','行前作業','術科評分','術科工具','筆試原檔'].map(c=>{const b=element('button','',c);b.type='button';b.setAttribute('aria-pressed',c===category);b.onclick=()=>renderResources(c);return b;}));$('resource-list').replaceChildren(...resourceData.filter(r=>category==='全部'||r[0]===category).map(([type,title,description,url])=>{const a=external(url,'','resource-row');a.append(element('span','file-label',type));const t=element('div');t.append(element('strong','',title),element('small','',description));a.append(t,element('span','arrow','↗'));return a;}));}
 $('print-plan').onclick=()=>window.print();renderJourney();renderResources();

@@ -4,91 +4,95 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>童軍永備尺與估測測驗系統 (雙單位自由切換版)</title>
+    <link rel="stylesheet" href="training.css">
     <style>
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.6; padding: 20px; }
         .container { max-width: 900px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
         h1 { color: #2c5e1a; text-align: center; border-bottom: 2px solid #2c5e1a; padding-bottom: 10px; }
         h2 { color: #387c2b; }
-        
+
         .tabs { display: flex; margin-bottom: 20px; border-bottom: 1px solid #ddd; flex-wrap: wrap; }
         .tab { padding: 10px 15px; cursor: pointer; background: #eee; border: 1px solid #ddd; border-bottom: none; margin-right: 5px; border-radius: 5px 5px 0 0; margin-bottom: -1px; }
         .tab.active { background: #2c5e1a; color: white; border-color: #2c5e1a; font-weight: bold; }
-        
+
         .content { display: none; padding: 20px; border: 1px solid #ddd; border-radius: 0 5px 5px 5px; background: #fafafa; }
         .content.active { display: block; }
-        
+
         .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-bottom: 20px; }
         .form-group { background: #fff; padding: 10px; border: 1px solid #e1e1e1; border-radius: 5px; }
         label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 14px; color: #444; }
         input[type="number"], input[type="text"] { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
         .input-group { display: flex; gap: 5px; }
-        
+
         button { background: #2c5e1a; color: #fff; border: none; padding: 10px 20px; cursor: pointer; border-radius: 4px; font-size: 16px; margin-top: 10px; width: 100%; transition: background 0.3s; font-weight: bold; }
         button:hover { background: #1a4010; }
         .action-btn { background: #e67e22; width: auto; margin-bottom: 15px; font-size: 18px; }
         .action-btn:hover { background: #d35400; }
-        
+
         .result { margin-top: 15px; padding: 15px; border-radius: 4px; font-weight: bold; display: none; }
         .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
         .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
         .question-box { background: #fff3cd; padding: 20px; border-radius: 5px; margin-bottom: 15px; font-size: 18px; border-left: 6px solid #ffc107; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
         .draw-title { color: #d35400; margin-top: 0; margin-bottom: 10px; font-size: 20px; border-bottom: 1px dashed #f5c6cb; padding-bottom: 5px; }
-        
+
         .info-panel { background: #e2eef7; padding: 15px; border-radius: 5px; margin-bottom: 20px; border: 1px solid #b8daff; }
         .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 10px; font-size: 14px; }
         .info-item { background: #fff; padding: 5px 10px; border-radius: 4px; border: 1px solid #cce5ff; display: flex; justify-content: space-between; }
         .info-item span { font-weight: bold; color: #0056b3; }
-        
+
         /* 單位切換按鈕特效 */
         .toggle-unit-container { margin-top: 15px; padding-top: 10px; border-top: 1px dashed #9bc4e2; }
         .toggle-label { cursor: pointer; display: inline-flex; align-items: center; font-weight: bold; color: #d35400; font-size: 15px; }
         .toggle-label input { width: auto; margin-right: 8px; transform: scale(1.3); cursor: pointer; }
     </style>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="training-theme.css">
 </head>
-<body>
+<body class="training-page measures-page">
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">♧</span><span>童軍考驗準備站<small>SCOUT FIELD NOTES</small></span></a><nav aria-label="主要導覽"><a href="index.html#journey" class="active" aria-current="page">考驗進程</a><a href="quiz.html">筆試練習</a><a href="index.html#resources">參考資料</a></nav></header><div class="training-heading"><div class="breadcrumbs"><a href="index.html#journey">考驗進程</a><span>／</span><a href="advanced.html">高級考驗</a><span>／</span><span aria-current="page">永備尺雙單位練習</span></div><p class="eyebrow">FIRST CLASS / PERSONAL MEASURES</p><h1>高級考驗・永備尺雙單位練習</h1><p class="training-description">用同一份身體尺度資料，練習公分與公尺的單位換算。</p><nav class="training-subnav" aria-label="高級考驗準備"><a href="advanced.html">準備總覽</a><a href="quiz.html#advanced-banks">高級筆試題庫</a><a href="measure_quiz.html">估測筆試</a><a href="estimation_tool.html" class="active" aria-current="page">永備尺實作</a><a href="morse.html">訊號實作</a></nav></div>
 
-<div class="container">
-    <h1>⛺ 童軍永備尺與估測測驗 (雙單位實境版)</h1>
-    
+<div class="container"><div class="tool-mode-link"><a href="estimation_tool.html">切換公尺作答練習 ↗</a></div>
+    <h2>童軍永備尺與估測測驗 (雙單位實境版)</h2>
+
     <div class="info-panel" id="current-measures">
-        <strong>🔍 你的專屬永備尺 (單位：公分 cm)</strong> 
+        <strong>你的專屬永備尺 (單位：公分 cm)</strong>
         <div class="info-grid" id="info-grid">
             <div class="info-item">尚未設定資料</div>
         </div>
-        
+
         <!-- 新增：公尺/公分 單位切換開關 -->
         <div class="toggle-unit-container">
             <label class="toggle-label">
                 <input type="checkbox" id="unit-toggle" onchange="toggleUnit()">
-                ⚙️ 測驗作答啟用「公尺 (m)」單位換算 (預設為公分 cm)
+                測驗作答啟用「公尺 (m)」單位換算 (預設為公分 cm)
             </label>
         </div>
     </div>
 
     <div class="tabs">
-        <div class="tab active" onclick="switchTab(event, 'calibration')">1. 永備尺校準</div>
-        <div class="tab" onclick="switchTab(event, 'area-test')">2. 面積抽籤</div>
-        <div class="tab" onclick="switchTab(event, 'volume-test')">3. 體(容)積抽籤</div>
-        <div class="tab" onclick="switchTab(event, 'height-test')">4. 高度抽籤</div>
+        <button type="button" class="tab active" onclick="switchTab(event, 'calibration')">1. 永備尺校準</button>
+        <button type="button" class="tab" onclick="switchTab(event, 'area-test')">2. 面積抽籤</button>
+        <button type="button" class="tab" onclick="switchTab(event, 'volume-test')">3. 體(容)積抽籤</button>
+        <button type="button" class="tab" onclick="switchTab(event, 'height-test')">4. 高度抽籤</button>
     </div>
 
     <!-- 1. 永備尺校準 -->
     <div id="calibration" class="content active">
-        <h2>📏 建立你的專屬永備尺</h2>
+        <h2>建立你的專屬永備尺</h2>
         <p>請輸入測量數值（單位：<b>公分 cm</b>）。資料會自動暫存於您的瀏覽器中。建議至少填寫<b>手跨長、兩手長、步長、自選1(建議設為眼高)</b>。</p>
-        
+
         <div class="form-grid">
-            <div class="form-group"><label>1. 身高</label><input type="number" id="m_height" placeholder="cm"></div>
-            <div class="form-group"><label>2. 一手高舉長</label><input type="number" id="m_upReach" placeholder="cm"></div>
-            <div class="form-group"><label>3. 手長</label><input type="number" id="m_arm" placeholder="cm"></div>
-            <div class="form-group"><label>4. 兩手長</label><input type="number" id="m_armSpan" placeholder="cm"></div>
-            <div class="form-group"><label>5. 手跨長 (指距)</label><input type="number" id="m_handSpan" placeholder="cm"></div>
-            <div class="form-group"><label>6. 拳頭長</label><input type="number" id="m_fist" placeholder="cm"></div>
-            <div class="form-group"><label>7. 食指首節長</label><input type="number" id="m_indexFinger" placeholder="cm"></div>
-            <div class="form-group"><label>8. 腳長</label><input type="number" id="m_foot" placeholder="cm"></div>
-            <div class="form-group"><label>9. 步長</label><input type="number" id="m_pace" placeholder="cm"></div>
-            <div class="form-group"><label>10. 跑步長</label><input type="number" id="m_runPace" placeholder="cm"></div>
-            
+            <div class="form-group"><label for="m_height">1. 身高</label><input type="number" id="m_height" placeholder="cm"></div>
+            <div class="form-group"><label for="m_upReach">2. 一手高舉長</label><input type="number" id="m_upReach" placeholder="cm"></div>
+            <div class="form-group"><label for="m_arm">3. 手長</label><input type="number" id="m_arm" placeholder="cm"></div>
+            <div class="form-group"><label for="m_armSpan">4. 兩手長</label><input type="number" id="m_armSpan" placeholder="cm"></div>
+            <div class="form-group"><label for="m_handSpan">5. 手跨長 (指距)</label><input type="number" id="m_handSpan" placeholder="cm"></div>
+            <div class="form-group"><label for="m_fist">6. 拳頭長</label><input type="number" id="m_fist" placeholder="cm"></div>
+            <div class="form-group"><label for="m_indexFinger">7. 食指首節長</label><input type="number" id="m_indexFinger" placeholder="cm"></div>
+            <div class="form-group"><label for="m_foot">8. 腳長</label><input type="number" id="m_foot" placeholder="cm"></div>
+            <div class="form-group"><label for="m_pace">9. 步長</label><input type="number" id="m_pace" placeholder="cm"></div>
+            <div class="form-group"><label for="m_runPace">10. 跑步長</label><input type="number" id="m_runPace" placeholder="cm"></div>
+
             <div class="form-group" style="background:#e8f4e5;">
                 <label>11. 自選項目 1</label>
                 <div class="input-group">
@@ -104,16 +108,16 @@
                 </div>
             </div>
         </div>
-        
+
         <button onclick="saveMeasures()">儲存並更新永備尺</button>
         <div id="calib-msg" class="result"></div>
     </div>
 
     <!-- 2. 面積估測測驗 -->
     <div id="area-test" class="content">
-        <h2>🏕️ 面積測驗：關主抽籤</h2>
-        <button class="action-btn" onclick="generateAreaQuestion()">🎲 抽出測量物件</button>
-        
+        <h2>面積測驗：關主抽籤</h2>
+        <button class="action-btn" onclick="generateAreaQuestion()">抽出測量物件</button>
+
         <div id="area-q-container" style="display:none;">
             <div class="question-box" id="area-question"></div>
             <div class="form-group">
@@ -127,9 +131,9 @@
 
     <!-- 3. 體(容)積估測測驗 -->
     <div id="volume-test" class="content">
-        <h2>📦 體積與容積測驗：關主抽籤</h2>
-        <button class="action-btn" onclick="generateVolumeQuestion()">🎲 抽出測量物件</button>
-        
+        <h2>體積與容積測驗：關主抽籤</h2>
+        <button class="action-btn" onclick="generateVolumeQuestion()">抽出測量物件</button>
+
         <div id="vol-q-container" style="display:none;">
             <div class="question-box" id="vol-question"></div>
             <div class="form-group">
@@ -143,10 +147,10 @@
 
     <!-- 4. 高度估測測驗 -->
     <div id="height-test" class="content">
-        <h2>🌲 高度測驗：關主抽籤</h2>
+        <h2>高度測驗：關主抽籤</h2>
         <p>此測驗將強制使用您的<b>「自選項目 1」</b>作為基準高度。</p>
-        <button class="action-btn" onclick="generateHeightQuestion()">🎲 抽出測量物件</button>
-        
+        <button class="action-btn" onclick="generateHeightQuestion()">抽出測量物件</button>
+
         <div id="height-q-container" style="display:none;">
             <div class="question-box" id="height-question"></div>
             <div class="form-group">
@@ -160,6 +164,7 @@
 
 </div>
 
+<footer><a class="brand" href="index.html">♧ 童軍考驗準備站</a><p>日行一善・準備・人生以服務為目的</p><span>自主練習與進程參考網站</span></footer>
 <script>
     let measures = { height: 0, upReach: 0, arm: 0, armSpan: 0, handSpan: 0, fist: 0, indexFinger: 0, foot: 0, pace: 0, runPace: 0, custom1: 0, custom2: 0 };
     let measureNames = { height: "身高", upReach: "一手高舉長", arm: "手長", armSpan: "兩手長", handSpan: "手跨長", fist: "拳頭長", indexFinger: "食指首節長", foot: "腳長", pace: "步長", runPace: "跑步長", custom1: "自選1", custom2: "自選2" };
@@ -183,7 +188,7 @@
     const heightObjects = ["升旗台旗桿", "營區大樹", "路燈", "籃球架", "營本部建築"];
 
     let currentAreaAns = 0; let currentVolAns = 0; let currentHeightAns = 0; let currentHeightMethod = ""; let currentToolData = {};
-    
+
     // 全域變數：紀錄目前作答單位是否切換為公尺
     let useMeterForTest = false;
 
@@ -192,25 +197,25 @@
         let savedMeasures = localStorage.getItem('scoutMeasures');
         let savedNames = localStorage.getItem('scoutMeasureNames');
         let savedUnit = localStorage.getItem('scoutUseMeter');
-        
+
         if (savedMeasures) {
             measures = JSON.parse(savedMeasures);
             for (let key in measures) {
                 if (measures[key] > 0) document.getElementById('m_' + key).value = measures[key];
             }
         }
-        
+
         if (savedNames) {
             measureNames = JSON.parse(savedNames);
             if(measureNames.custom1 !== "自選1") document.getElementById('name_custom1').value = measureNames.custom1;
             if(measureNames.custom2 !== "自選2") document.getElementById('name_custom2').value = measureNames.custom2;
         }
-        
+
         if (savedUnit === "true") {
             useMeterForTest = true;
             document.getElementById('unit-toggle').checked = true;
         }
-        
+
         let hasAnyData = Object.values(measures).some(val => val > 0);
         if(hasAnyData) updateInfoPanel();
     };
@@ -218,7 +223,7 @@
     function toggleUnit() {
         useMeterForTest = document.getElementById('unit-toggle').checked;
         localStorage.setItem('scoutUseMeter', useMeterForTest);
-        
+
         // 切換單位時，如果剛好有測驗正在進行，就自動幫他換算新題目，避免單位錯亂
         if (document.getElementById('area-q-container').style.display === "block") generateAreaQuestion();
         if (document.getElementById('vol-q-container').style.display === "block") generateVolumeQuestion();
@@ -236,24 +241,24 @@
 
     function saveMeasures() {
         let hasData = false;
-        
+
         for (let key in measures) {
             let val = parseFloat(document.getElementById('m_' + key).value);
             measures[key] = isNaN(val) ? 0 : val;
             if(val > 0) hasData = true;
         }
-        
+
         let c1Name = document.getElementById('name_custom1').value.trim();
         measureNames.custom1 = c1Name !== "" ? c1Name : "自選1";
-        
+
         let c2Name = document.getElementById('name_custom2').value.trim();
         measureNames.custom2 = c2Name !== "" ? c2Name : "自選2";
 
         if(!hasData) return alert("請至少輸入一項資料！");
-        
+
         localStorage.setItem('scoutMeasures', JSON.stringify(measures));
         localStorage.setItem('scoutMeasureNames', JSON.stringify(measureNames));
-        
+
         updateInfoPanel();
         let msg = document.getElementById('calib-msg');
         msg.innerText = "✅ 儲存成功！資料已暫存於瀏覽器中。";
@@ -283,31 +288,31 @@
         let obj = areaObjects[Math.floor(Math.random() * areaObjects.length)];
         let toolKey = getBestTool(obj.tools);
         if(!toolKey) return alert("請先至第一頁填寫你的永備尺資料！(建議填寫手跨長或步長)");
-        
+
         let toolName = measureNames[toolKey];
         // 動態依據單位開關取值
         let toolVal = useMeterForTest ? (measures[toolKey] / 100) : measures[toolKey];
         let unitText = useMeterForTest ? "m" : "cm";
         let unitSqText = useMeterForTest ? "平方公尺 (m²)" : "平方公分 (cm²)";
-        
+
         // 為了出題合理性，如果用公分，需要的倍數可以稍大一點
         let maxMulti = (toolVal < 0.5 && useMeterForTest) ? 15 : 10;
         let lCount = Math.floor(Math.random() * maxMulti) + 3;
         let wCount = Math.floor(Math.random() * maxMulti) + 2;
 
         document.getElementById('area-question').innerHTML = `
-            <h3 class="draw-title">🎲 測量物件：【${obj.name}】</h3>
+            <h3 class="draw-title">測量物件：【${obj.name}】</h3>
             你決定使用 <b>「${toolName}」</b> 進行測量。<br>
             實測結果：長邊共 <b>${lCount} 個 ${toolName}</b>，寬邊共 <b>${wCount} 個 ${toolName}</b>。
         `;
-        
+
         // 更新作答單位標籤
         document.getElementById('lbl-area').innerText = `請計算面積為幾「${unitSqText}」？ (請四捨五入到小數點後第一位)`;
-        
+
         let actualArea = (lCount * toolVal) * (wCount * toolVal);
-        currentAreaAns = Math.round(actualArea * 10) / 10; 
+        currentAreaAns = Math.round(actualArea * 10) / 10;
         currentToolData = {name: toolName, val: toolVal, l: lCount, w: wCount, unit: unitText, unitSq: unitSqText};
-        
+
         document.getElementById('area-q-container').style.display = "block";
         document.getElementById('area-msg').style.display = "none";
         document.getElementById('area-answer').value = "";
@@ -318,10 +323,10 @@
         let msg = document.getElementById('area-msg');
         msg.style.display = "block";
         if(isNaN(userAns)) return msg.className = "result error", msg.innerText = "請輸入數字！";
-        
+
         // 容錯值：公尺容錯0.2m²，公分容錯2000cm²
         let tolerance = useMeterForTest ? 0.2 : 2000;
-        
+
         if(Math.abs(userAns - currentAreaAns) <= tolerance) {
             msg.innerHTML = `✅ 答對了！標準答案是 <b>${currentAreaAns}</b> ${currentToolData.unitSq.split(' ')[1]}。`;
             msg.className = "result success";
@@ -336,30 +341,30 @@
         let obj = volumeObjects[Math.floor(Math.random() * volumeObjects.length)];
         let toolKey = getBestTool(obj.tools);
         if(!toolKey) return alert("請先至第一頁填寫你的永備尺資料！(建議填寫拳頭長或手跨長)");
-        
+
         let toolName = measureNames[toolKey];
         let toolVal = useMeterForTest ? (measures[toolKey] / 100) : measures[toolKey];
         let unitText = useMeterForTest ? "m" : "cm";
         let unitCbText = useMeterForTest ? "立方公尺 (m³)" : "立方公分 (cm³)";
-        
+
         let maxMulti = (toolVal < 0.2 && useMeterForTest) ? 10 : 5;
         let lCount = Math.floor(Math.random() * maxMulti) + 2;
         let wCount = Math.floor(Math.random() * maxMulti) + 2;
         let hCount = Math.floor(Math.random() * maxMulti) + 2;
 
         document.getElementById('vol-question').innerHTML = `
-            <h3 class="draw-title">🎲 測量物件：【${obj.name}】</h3>
+            <h3 class="draw-title">測量物件：【${obj.name}】</h3>
             考官請你估測它的<b>${obj.type}</b>。你使用 <b>「${toolName}」</b> 進行測量。<br>
             實測結果：長度 <b>${lCount} 個</b>，寬度 <b>${wCount} 個</b>，深度/高度 <b>${hCount} 個</b>。
         `;
-        
+
         // 更新作答單位標籤
         let roundText = useMeterForTest ? "第三位" : "第一位";
         document.getElementById('lbl-vol').innerText = `請計算體(容)積為幾「${unitCbText}」？ (請四捨五入到小數點後${roundText})`;
-        
+
         let actualVol = (lCount * toolVal) * (wCount * toolVal) * (hCount * toolVal);
         currentVolAns = useMeterForTest ? (Math.round(actualVol * 1000) / 1000) : (Math.round(actualVol * 10) / 10);
-        
+
         currentToolData = {name: toolName, val: toolVal, l: lCount, w: wCount, h: hCount, unit: unitText, unitCb: unitCbText};
 
         document.getElementById('vol-q-container').style.display = "block";
@@ -372,10 +377,10 @@
         let msg = document.getElementById('vol-msg');
         msg.style.display = "block";
         if(isNaN(userAns)) return msg.className = "result error", msg.innerText = "請輸入數字！";
-        
+
         // 容錯值：公尺容錯0.005m³，公分容錯5000cm³
         let tolerance = useMeterForTest ? 0.005 : 5000;
-        
+
         if(Math.abs(userAns - currentVolAns) <= tolerance) {
             msg.innerHTML = `✅ 答對了！標準答案是 <b>${currentVolAns}</b> ${currentToolData.unitCb.split(' ')[1]}。`;
             msg.className = "result success";
@@ -390,9 +395,9 @@
         if(measures.pace === 0 || measures.custom1 === 0) {
             return alert("高度測驗必須有「步長」與「自選項目 1 (作為高度基準)」，請回第一頁補充！");
         }
-        
-        let custom1Name = measureNames.custom1; 
-        
+
+        let custom1Name = measureNames.custom1;
+
         let paceVal = useMeterForTest ? (measures.pace / 100) : measures.pace;
         let custom1Val = useMeterForTest ? (measures.custom1 / 100) : measures.custom1;
         let unitText = useMeterForTest ? "m" : "cm";
@@ -400,7 +405,7 @@
 
         let objName = heightObjects[Math.floor(Math.random() * heightObjects.length)];
         currentHeightMethod = Math.random() > 0.5 ? '45deg' : 'water';
-        let qText = `<h3 class="draw-title">🎲 測量物件：【${objName}】</h3>`;
+        let qText = `<h3 class="draw-title">測量物件：【${objName}】</h3>`;
         let actualHeight = 0;
 
         if (currentHeightMethod === '45deg') {
@@ -408,21 +413,21 @@
             qText += `考官要求使用【等腰直角三角形法 (45度仰角)】。<br>你從目標底部往後退，直到剛好以45度角看到頂端。你退了 <b>${paces} 步 (步長)</b>。`;
             actualHeight = (paces * paceVal) + custom1Val;
         } else {
-            let pacesToTree = Math.floor(Math.random() * 15) + 8; 
-            let pacesToWater = Math.floor(Math.random() * 3) + 1;  
+            let pacesToTree = Math.floor(Math.random() * 15) + 8;
+            let pacesToWater = Math.floor(Math.random() * 3) + 1;
             qText += `考官要求使用【相似三角形法 (水盆倒影)】。<br>水盆距離目標底部 <b>${pacesToTree} 步 (步長)</b>，而你距離水盆 <b>${pacesToWater} 步 (步長)</b> 時能看到頂端倒影。`;
             let ratio = pacesToTree / pacesToWater;
             actualHeight = custom1Val * ratio;
         }
 
         qText += `<br><br><span style="color:#2c5e1a; font-size:14px;">💡 提示：記得加上/乘上你的「${custom1Name}」高度哦！</span>`;
-        
+
         // 更新作答單位標籤
         document.getElementById('lbl-height').innerText = `目標物高度是幾「${unitNmText}」？ (請四捨五入到小數點後第一位)`;
 
-        currentHeightAns = Math.round(actualHeight * 10) / 10; 
+        currentHeightAns = Math.round(actualHeight * 10) / 10;
         currentToolData = {pace: paceVal, c1: custom1Val, unit: unitText, unitNm: unitNmText};
-        
+
         document.getElementById('height-question').innerHTML = qText;
         document.getElementById('height-q-container').style.display = "block";
         document.getElementById('height-msg').style.display = "none";
@@ -433,19 +438,19 @@
         let userAns = parseFloat(document.getElementById('height-answer').value);
         let msg = document.getElementById('height-msg');
         let custom1Name = measureNames.custom1;
-        
+
         msg.style.display = "block";
         if(isNaN(userAns)) return msg.className = "result error", msg.innerText = "請輸入數字！";
-        
+
         // 容錯值：公尺容錯0.2m，公分容錯20cm
         let tolerance = useMeterForTest ? 0.2 : 20;
         let symbol = currentToolData.unitNm.split(' ')[1].replace(/[()]/g, '');
-        
+
         if(Math.abs(userAns - currentHeightAns) <= tolerance) {
             msg.innerHTML = `✅ 答對了！標準答案是 <b>${currentHeightAns}</b> ${symbol}。`;
             msg.className = "result success";
         } else {
-            let hint = currentHeightMethod === '45deg' 
+            let hint = currentHeightMethod === '45deg'
                 ? `算法：(退後步數 × 步長 ${currentToolData.pace}${currentToolData.unit}) + ${custom1Name} ${currentToolData.c1}${currentToolData.unit}`
                 : `算法：(水盆到目標步數 ÷ 人到水盆步數) × ${custom1Name} ${currentToolData.c1}${currentToolData.unit}`;
             msg.innerHTML = `❌ 算錯囉！標準答案是 <b>${currentHeightAns}</b> ${symbol}。<br>${hint}`;

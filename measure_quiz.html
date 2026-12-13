@@ -18,32 +18,22 @@
         .wrong { color: #b91c1c !important; background-color: #fee2e2 !important; border-color: #b91c1c !important; font-weight: bold; }
         .selected { border: 2px solid #166534 !important; background-color: #f0fdf4 !important; }
     </style>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="training-theme.css">
 </head>
-<body class="bg-gray-100">
-    <!-- 頂部導覽列 -->
-    <nav class="bg-green-700 text-white shadow-md">
-        <div class="max-w-5xl mx-auto px-4">
-            <div class="flex items-center justify-between h-14">
-                <div class="font-bold text-lg tracking-wide hidden sm:block">🏕️ 童軍測驗與訓練中心</div>
-                <div class="flex space-x-2 w-full sm:w-auto justify-center">
-                    <a href="index.html" class="hover:bg-green-600 px-3 py-2 rounded-md text-sm font-medium transition">考驗進程</a>
-                    <a href="measure_quiz.html" class="bg-green-900 px-3 py-2 rounded-md text-sm font-bold shadow-inner">估測筆試</a>
-                    <a href="estimation_tool.html" class="hover:bg-green-600 px-3 py-2 rounded-md text-sm font-medium transition">永備尺實作</a>
-                </div>
-            </div>
-        </div>
-    </nav>
+<body class="training-page measure-page">
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">♧</span><span>童軍考驗準備站<small>SCOUT FIELD NOTES</small></span></a><nav aria-label="主要導覽"><a href="index.html#journey" class="active" aria-current="page">考驗進程</a><a href="quiz.html">筆試練習</a><a href="index.html#resources">參考資料</a></nav></header><div class="training-heading"><div class="breadcrumbs"><a href="index.html#journey">考驗進程</a><span>／</span><a href="advanced.html">高級考驗</a><span>／</span><span aria-current="page">估測筆試</span></div><p class="eyebrow">FIRST CLASS / ESTIMATION</p><h1>高級考驗・估測筆試</h1><p class="training-description">複習估測方法，再用你的永備尺走進野外實作。</p><nav class="training-subnav" aria-label="高級考驗準備"><a href="advanced.html">準備總覽</a><a href="quiz.html#advanced-banks">高級筆試題庫</a><a href="measure_quiz.html" class="active" aria-current="page">估測筆試</a><a href="estimation_tool.html">永備尺實作</a><a href="morse.html">訊號實作</a></nav></div>
 
-    <div class="p-4 md:p-8">
+    <div class="training-shell">
         <div id="app" class="max-w-3xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden mt-4">
-            
+
             <!-- Start Screen -->
             <div id="start-screen" class="p-8 text-center">
-                <h1 class="text-2xl md:text-3xl font-bold text-green-800 mb-4">高級考驗營估測筆試練習</h1>
+                <h2 class="text-2xl md:text-3xl font-bold text-green-800 mb-4">高級考驗營估測筆試練習</h2>
                 <p class="text-gray-600 mb-8">請選擇您要進行的模式：</p>
                 <div class="flex flex-col sm:flex-row justify-center gap-4">
-                    <button onclick="window.quizManager.startPractice()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-md">📖 單題抽背練習</button>
-                    <button onclick="window.quizManager.startQuiz()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-full shadow-md">📝 開始模擬測驗 (20題)</button>
+                    <button onclick="window.quizManager.startPractice()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-md">單題抽背練習</button>
+                    <button onclick="window.quizManager.startQuiz()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-full shadow-md">開始模擬測驗 (20題)</button>
                 </div>
             </div>
 
@@ -69,7 +59,7 @@
                 <div id="questions-container" class="space-y-8"></div>
                 <div class="mt-10 flex justify-center gap-4">
                     <button id="btn-submit-quiz" onclick="window.quizManager.submitQuiz()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-10 rounded-lg">提交測驗</button>
-                    <button id="btn-back-result" onclick="window.quizManager.backToResult()" class="hidden bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-10 rounded-lg">🔙 返回成績板</button>
+                    <button id="btn-back-result" onclick="window.quizManager.backToResult()" class="hidden bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-10 rounded-lg">返回成績板</button>
                 </div>
             </div>
 
@@ -79,15 +69,16 @@
                 <div class="text-6xl font-black text-green-600 mb-4" id="final-score">0</div>
                 <p class="text-xl text-gray-700 mb-6" id="score-comment"></p>
                 <div class="flex flex-col sm:flex-row justify-center gap-4">
-                    <button onclick="window.quizManager.reviewQuiz()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-8 rounded-lg">👀 查看解答</button>
+                    <button onclick="window.quizManager.reviewQuiz()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-8 rounded-lg">查看解答</button>
                     <button onclick="window.quizManager.startQuiz()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-8 rounded-lg">再測一次</button>
-                    <button onclick="location.reload()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-8 rounded-lg">回首頁</button>
+                    <button onclick="location.reload()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-8 rounded-lg">回科目選單</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <script>
+    <footer><a class="brand" href="index.html">♧ 童軍考驗準備站</a><p>日行一善・準備・人生以服務為目的</p><span>自主練習與進程參考網站</span></footer>
+<script>
         var rawQuestions = [
             { type: 'TF', q: "一般面積測法是當土地面積不成方形時,可將其劃分為若干直角三角形,分別求出面積後,再行相加得出總面積。", a: true },
             { type: 'TF', q: "我國高級童軍的估測誤差規定不得超過15%。", a: false },

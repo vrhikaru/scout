@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>童軍永備尺與估測測驗系統 (自訂名稱+公分顯示版)</title>
-    <!-- 引入 Tailwind CDN 只給 Navbar 使用，並停用 preflight 以免破壞原有 CSS -->
     <link rel="stylesheet" href="training.css">
 
     <style>
@@ -36,55 +35,45 @@
         .info-item { background: #fff; padding: 5px 10px; border-radius: 4px; border: 1px solid #cce5ff; display: flex; justify-content: space-between; }
         .info-item span { font-weight: bold; color: #0056b3; }
     </style>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="training-theme.css">
 </head>
-<body class="bg-gray-100">
-    <!-- 頂部導覽列 -->
-    <nav class="bg-green-700 text-white shadow-md">
-        <div class="max-w-5xl mx-auto px-4">
-            <div class="flex items-center justify-between h-14">
-                <div class="font-bold text-lg tracking-wide hidden sm:block" style="font-family: 'Noto Sans TC', sans-serif;">🏕️ 童軍測驗與訓練中心</div>
-                <div class="flex space-x-2 w-full sm:w-auto justify-center" style="font-family: 'Noto Sans TC', sans-serif;">
-                    <a href="index.html" class="hover:bg-green-600 px-3 py-2 rounded-md text-sm font-medium transition">考驗進程</a>
-                    <a href="measure_quiz.html" class="hover:bg-green-600 px-3 py-2 rounded-md text-sm font-medium transition">估測筆試</a>
-                    <a href="estimation_tool.html" class="bg-green-900 px-3 py-2 rounded-md text-sm font-bold shadow-inner">永備尺實作</a>
-                </div>
-            </div>
-        </div>
-    </nav>
+<body class="training-page measures-page">
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">♧</span><span>童軍考驗準備站<small>SCOUT FIELD NOTES</small></span></a><nav aria-label="主要導覽"><a href="index.html#journey" class="active" aria-current="page">考驗進程</a><a href="quiz.html">筆試練習</a><a href="index.html#resources">參考資料</a></nav></header><div class="training-heading"><div class="breadcrumbs"><a href="index.html#journey">考驗進程</a><span>／</span><a href="advanced.html">高級考驗</a><span>／</span><span aria-current="page">我的永備尺</span></div><p class="eyebrow">FIRST CLASS / PERSONAL MEASURES</p><h1>高級考驗・我的永備尺</h1><p class="training-description">先量出自己的尺度，再練習面積、體積與高度估測。</p><nav class="training-subnav" aria-label="高級考驗準備"><a href="advanced.html">準備總覽</a><a href="quiz.html#advanced-banks">高級筆試題庫</a><a href="measure_quiz.html">估測筆試</a><a href="estimation_tool.html" class="active" aria-current="page">永備尺實作</a><a href="morse.html">訊號實作</a></nav></div>
 
-<div class="container">
-    <h1>⛺ 童軍永備尺與估測測驗 (實境抽籤版)</h1>
+<div class="container"><div class="tool-mode-link"><a href="童軍估測測驗練習系統.html">切換雙單位練習（公分／公尺） ↗</a></div>
+    <h2>童軍永備尺與估測測驗 (實境抽籤版)</h2>
     <div class="info-panel" id="current-measures">
-        <strong>🔍 你的專屬永備尺 (單位：公分 cm)</strong> 
+        <strong>你的專屬永備尺 (單位：公分 cm)</strong>
         <div class="info-grid" id="info-grid">
             <div class="info-item">尚未設定資料</div>
         </div>
     </div>
 
     <div class="tabs">
-        <div class="tab active" onclick="switchTab(event, 'calibration')">1. 永備尺校準</div>
-        <div class="tab" onclick="switchTab(event, 'area-test')">2. 面積抽籤</div>
-        <div class="tab" onclick="switchTab(event, 'volume-test')">3. 體(容)積抽籤</div>
-        <div class="tab" onclick="switchTab(event, 'height-test')">4. 高度抽籤</div>
+        <button type="button" class="tab active" onclick="switchTab(event, 'calibration')">1. 永備尺校準</button>
+        <button type="button" class="tab" onclick="switchTab(event, 'area-test')">2. 面積抽籤</button>
+        <button type="button" class="tab" onclick="switchTab(event, 'volume-test')">3. 體(容)積抽籤</button>
+        <button type="button" class="tab" onclick="switchTab(event, 'height-test')">4. 高度抽籤</button>
     </div>
 
     <!-- 1. 永備尺校準 -->
     <div id="calibration" class="content active">
-        <h2>📏 建立你的專屬永備尺</h2>
+        <h2>建立你的專屬永備尺</h2>
         <p>請輸入測量數值（單位：<b>公分 cm</b>）。為求抽籤測驗順利進行，建議至少填寫<b>手跨長、兩手長、步長、自選1(建議設為眼高)</b>。</p>
-        
+
         <div class="form-grid">
-            <div class="form-group"><label>1. 身高</label><input type="number" id="m_height" placeholder="cm"></div>
-            <div class="form-group"><label>2. 一手高舉長</label><input type="number" id="m_upReach" placeholder="cm"></div>
-            <div class="form-group"><label>3. 手長</label><input type="number" id="m_arm" placeholder="cm"></div>
-            <div class="form-group"><label>4. 兩手長</label><input type="number" id="m_armSpan" placeholder="cm"></div>
-            <div class="form-group"><label>5. 手跨長 (指距)</label><input type="number" id="m_handSpan" placeholder="cm"></div>
-            <div class="form-group"><label>6. 拳頭長</label><input type="number" id="m_fist" placeholder="cm"></div>
-            <div class="form-group"><label>7. 食指首節長</label><input type="number" id="m_indexFinger" placeholder="cm"></div>
-            <div class="form-group"><label>8. 腳長</label><input type="number" id="m_foot" placeholder="cm"></div>
-            <div class="form-group"><label>9. 步長</label><input type="number" id="m_pace" placeholder="cm"></div>
-            <div class="form-group"><label>10. 跑步長</label><input type="number" id="m_runPace" placeholder="cm"></div>
-            
+            <div class="form-group"><label for="m_height">1. 身高</label><input type="number" id="m_height" placeholder="cm"></div>
+            <div class="form-group"><label for="m_upReach">2. 一手高舉長</label><input type="number" id="m_upReach" placeholder="cm"></div>
+            <div class="form-group"><label for="m_arm">3. 手長</label><input type="number" id="m_arm" placeholder="cm"></div>
+            <div class="form-group"><label for="m_armSpan">4. 兩手長</label><input type="number" id="m_armSpan" placeholder="cm"></div>
+            <div class="form-group"><label for="m_handSpan">5. 手跨長 (指距)</label><input type="number" id="m_handSpan" placeholder="cm"></div>
+            <div class="form-group"><label for="m_fist">6. 拳頭長</label><input type="number" id="m_fist" placeholder="cm"></div>
+            <div class="form-group"><label for="m_indexFinger">7. 食指首節長</label><input type="number" id="m_indexFinger" placeholder="cm"></div>
+            <div class="form-group"><label for="m_foot">8. 腳長</label><input type="number" id="m_foot" placeholder="cm"></div>
+            <div class="form-group"><label for="m_pace">9. 步長</label><input type="number" id="m_pace" placeholder="cm"></div>
+            <div class="form-group"><label for="m_runPace">10. 跑步長</label><input type="number" id="m_runPace" placeholder="cm"></div>
+
             <div class="form-group" style="background:#e8f4e5;">
                 <label>11. 自選項目 1</label>
                 <div class="input-group">
@@ -106,13 +95,12 @@
 
     <!-- 2. 面積估測測驗 -->
     <div id="area-test" class="content">
-        <h2>🏕️ 面積測驗：關主抽籤</h2>
-        <button class="action-btn" onclick="generateAreaQuestion()">🎲 抽出測量物件</button>
+        <h2>面積測驗：關主抽籤</h2>
+        <button class="action-btn" onclick="generateAreaQuestion()">抽出測量物件</button>
         <div id="area-q-container" style="display:none;">
             <div class="question-box" id="area-question"></div>
             <div class="form-group">
-                <label>請計算面積為幾「平方公尺」(m²)？ (請四捨五入到小數點後第一位)</label>
-                <input type="number" id="area-answer" step="0.1">
+                <label for="area-answer">請計算面積為幾「平方公尺」(m²)？ (請四捨五入到小數點後第一位)</label><input type="number" id="area-answer" step="0.1">
             </div>
             <button onclick="checkAreaAnswer()">送出答案</button>
             <div id="area-msg" class="result"></div>
@@ -121,13 +109,12 @@
 
     <!-- 3. 體(容)積估測測驗 -->
     <div id="volume-test" class="content">
-        <h2>📦 體積與容積測驗：關主抽籤</h2>
-        <button class="action-btn" onclick="generateVolumeQuestion()">🎲 抽出測量物件</button>
+        <h2>體積與容積測驗：關主抽籤</h2>
+        <button class="action-btn" onclick="generateVolumeQuestion()">抽出測量物件</button>
         <div id="vol-q-container" style="display:none;">
             <div class="question-box" id="vol-question"></div>
             <div class="form-group">
-                <label>請計算體(容)積為幾「立方公尺」(m³)？ (請四捨五入到小數點後第三位)</label>
-                <input type="number" id="vol-answer" step="0.001">
+                <label for="vol-answer">請計算體(容)積為幾「立方公尺」(m³)？ (請四捨五入到小數點後第三位)</label><input type="number" id="vol-answer" step="0.001">
             </div>
             <button onclick="checkVolAnswer()">送出答案</button>
             <div id="vol-msg" class="result"></div>
@@ -136,14 +123,13 @@
 
     <!-- 4. 高度估測測驗 -->
     <div id="height-test" class="content">
-        <h2>🌲 高度測驗：關主抽籤</h2>
+        <h2>高度測驗：關主抽籤</h2>
         <p>此測驗將強制使用您的<b>「自選項目 1」</b>作為基準高度。</p>
-        <button class="action-btn" onclick="generateHeightQuestion()">🎲 抽出測量物件</button>
+        <button class="action-btn" onclick="generateHeightQuestion()">抽出測量物件</button>
         <div id="height-q-container" style="display:none;">
             <div class="question-box" id="height-question"></div>
             <div class="form-group">
-                <label>目標物高度是幾「公尺」(m)？ (請四捨五入到小數點後第一位)</label>
-                <input type="number" id="height-answer" step="0.1">
+                <label for="height-answer">目標物高度是幾「公尺」(m)？ (請四捨五入到小數點後第一位)</label><input type="number" id="height-answer" step="0.1">
             </div>
             <button onclick="checkHeightAnswer()">送出答案</button>
             <div id="height-msg" class="result"></div>
@@ -152,6 +138,7 @@
 
 </div>
 
+<footer><a class="brand" href="index.html">♧ 童軍考驗準備站</a><p>日行一善・準備・人生以服務為目的</p><span>自主練習與進程參考網站</span></footer>
 <script>
     let measures = { height: 0, upReach: 0, arm: 0, armSpan: 0, handSpan: 0, fist: 0, indexFinger: 0, foot: 0, pace: 0, runPace: 0, custom1: 0, custom2: 0 };
     let measureNames = { height: "身高", upReach: "一手高舉長", arm: "手長", armSpan: "兩手長", handSpan: "手跨長", fist: "拳頭長", indexFinger: "食指首節長", foot: "腳長", pace: "步長", runPace: "跑步長", custom1: "自選1", custom2: "自選2" };
@@ -211,7 +198,7 @@
         let c1Name = document.getElementById('name_custom1').value.trim(); measureNames.custom1 = c1Name !== "" ? c1Name : "自選1";
         let c2Name = document.getElementById('name_custom2').value.trim(); measureNames.custom2 = c2Name !== "" ? c2Name : "自選2";
         if(!hasData) return alert("請至少輸入一項資料！");
-        
+
         localStorage.setItem('scoutMeasures', JSON.stringify(measures));
         localStorage.setItem('scoutMeasureNames', JSON.stringify(measureNames));
         updateInfoPanel();
@@ -245,10 +232,10 @@
         let maxMulti = toolValM < 0.5 ? 15 : (toolValM < 1 ? 10 : 6);
         let lCount = Math.floor(Math.random() * maxMulti) + 3; let wCount = Math.floor(Math.random() * maxMulti) + 2;
 
-        document.getElementById('area-question').innerHTML = `<h3 class="draw-title">🎲 測量物件：【${obj.name}】</h3>實測結果：長邊共 <b>${lCount} 個 ${toolName}</b>，寬邊共 <b>${wCount} 個 ${toolName}</b>。`;
+        document.getElementById('area-question').innerHTML = `<h3 class="draw-title">測量物件：【${obj.name}】</h3>實測結果：長邊共 <b>${lCount} 個 ${toolName}</b>，寬邊共 <b>${wCount} 個 ${toolName}</b>。`;
         let actualArea = (lCount * toolValM) * (wCount * toolValM);
         currentAreaAns = Math.round(actualArea * 10) / 10; currentToolData = {name: toolName, valM: toolValM, l: lCount, w: wCount};
-        
+
         document.getElementById('area-q-container').style.display = "block"; document.getElementById('area-msg').style.display = "none"; document.getElementById('area-answer').value = "";
     }
 
@@ -268,7 +255,7 @@
         let maxMulti = toolValM < 0.2 ? 10 : 5;
         let lCount = Math.floor(Math.random() * maxMulti) + 2; let wCount = Math.floor(Math.random() * maxMulti) + 2; let hCount = Math.floor(Math.random() * maxMulti) + 2;
 
-        document.getElementById('vol-question').innerHTML = `<h3 class="draw-title">🎲 測量物件：【${obj.name}】</h3>實測結果：長度 <b>${lCount} 個</b>，寬度 <b>${wCount} 個</b>，深度/高度 <b>${hCount} 個 ${toolName}</b>。`;
+        document.getElementById('vol-question').innerHTML = `<h3 class="draw-title">測量物件：【${obj.name}】</h3>實測結果：長度 <b>${lCount} 個</b>，寬度 <b>${wCount} 個</b>，深度/高度 <b>${hCount} 個 ${toolName}</b>。`;
         let actualVol = (lCount * toolValM) * (wCount * toolValM) * (hCount * toolValM);
         currentVolAns = Math.round(actualVol * 1000) / 1000; currentToolData = {name: toolName, valM: toolValM, l: lCount, w: wCount, h: hCount};
 
@@ -288,7 +275,7 @@
         let custom1Name = measureNames.custom1; let paceM = measures.pace / 100; let custom1M = measures.custom1 / 100;
         let objName = heightObjects[Math.floor(Math.random() * heightObjects.length)];
         currentHeightMethod = Math.random() > 0.5 ? '45deg' : 'water';
-        let qText = `<h3 class="draw-title">🎲 測量物件：【${objName}】</h3>`;
+        let qText = `<h3 class="draw-title">測量物件：【${objName}】</h3>`;
         let actualHeight = 0;
 
         if (currentHeightMethod === '45deg') {
@@ -296,11 +283,11 @@
             qText += `考官要求使用【等腰直角三角形法 (45度仰角)】。<br>你退了 <b>${paces} 步 (步長)</b>，剛好以45度角看到頂端。`;
             actualHeight = (paces * paceM) + custom1M;
         } else {
-            let pacesToTree = Math.floor(Math.random() * 15) + 8; let pacesToWater = Math.floor(Math.random() * 3) + 1;  
+            let pacesToTree = Math.floor(Math.random() * 15) + 8; let pacesToWater = Math.floor(Math.random() * 3) + 1;
             qText += `考官要求使用【相似三角形法 (水盆倒影)】。<br>水盆距離目標底部 <b>${pacesToTree} 步 (步長)</b>，你距離水盆 <b>${pacesToWater} 步 (步長)</b> 時看到頂端倒影。`;
             let ratio = pacesToTree / pacesToWater; actualHeight = custom1M * ratio;
         }
-        currentHeightAns = Math.round(actualHeight * 10) / 10; 
+        currentHeightAns = Math.round(actualHeight * 10) / 10;
         document.getElementById('height-question').innerHTML = qText;
         document.getElementById('height-q-container').style.display = "block"; document.getElementById('height-msg').style.display = "none"; document.getElementById('height-answer').value = "";
     }
