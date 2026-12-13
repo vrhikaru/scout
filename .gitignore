@@ -1,0 +1,3 @@
+# Local extraction caches and browser verification
+/tmp/
+/node_modules/

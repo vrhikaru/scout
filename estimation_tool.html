@@ -5,10 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>童軍永備尺與估測測驗系統 (自訂名稱+公分顯示版)</title>
     <!-- 引入 Tailwind CDN 只給 Navbar 使用，並停用 preflight 以免破壞原有 CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = { corePlugins: { preflight: false } }
-    </script>
+    <link rel="stylesheet" href="training.css">
+
     <style>
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.6; padding: 0; margin: 0; }
         .container { max-width: 900px; margin: 20px auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
@@ -46,7 +44,7 @@
             <div class="flex items-center justify-between h-14">
                 <div class="font-bold text-lg tracking-wide hidden sm:block" style="font-family: 'Noto Sans TC', sans-serif;">🏕️ 童軍測驗與訓練中心</div>
                 <div class="flex space-x-2 w-full sm:w-auto justify-center" style="font-family: 'Noto Sans TC', sans-serif;">
-                    <a href="index.html" class="hover:bg-green-600 px-3 py-2 rounded-md text-sm font-medium transition">專科章測驗</a>
+                    <a href="index.html" class="hover:bg-green-600 px-3 py-2 rounded-md text-sm font-medium transition">考驗進程</a>
                     <a href="measure_quiz.html" class="hover:bg-green-600 px-3 py-2 rounded-md text-sm font-medium transition">估測筆試</a>
                     <a href="estimation_tool.html" class="bg-green-900 px-3 py-2 rounded-md text-sm font-bold shadow-inner">永備尺實作</a>
                 </div>

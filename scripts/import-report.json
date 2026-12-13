@@ -1,0 +1,65 @@
+[
+  {
+    "subject": "群體生活",
+    "file": "01群體生活題庫.pdf",
+    "pages": 9,
+    "trueFalse": 100,
+    "multipleChoice": 100
+  },
+  {
+    "subject": "觀察",
+    "file": "02 觀察題庫.pdf",
+    "pages": 8,
+    "trueFalse": 100,
+    "multipleChoice": 100
+  },
+  {
+    "subject": "訊號",
+    "file": "03訊號題庫.pdf",
+    "pages": 10,
+    "trueFalse": 100,
+    "multipleChoice": 100
+  },
+  {
+    "subject": "急救",
+    "file": "04急救題庫.pdf",
+    "pages": 12,
+    "trueFalse": 141,
+    "multipleChoice": 141
+  },
+  {
+    "subject": "結繩",
+    "file": "05結繩題庫.pdf",
+    "pages": 10,
+    "trueFalse": 100,
+    "multipleChoice": 100
+  },
+  {
+    "subject": "露營",
+    "file": "06露營題庫.pdf",
+    "pages": 10,
+    "trueFalse": 100,
+    "multipleChoice": 100
+  },
+  {
+    "subject": "估測",
+    "file": "07估測題庫.pdf",
+    "pages": 9,
+    "trueFalse": 100,
+    "multipleChoice": 100
+  },
+  {
+    "subject": "製圖",
+    "file": "08製圖題庫.pdf",
+    "pages": 9,
+    "trueFalse": 100,
+    "multipleChoice": 100
+  },
+  {
+    "subject": "資訊處理",
+    "file": "10資訊處理題庫.pdf",
+    "pages": 8,
+    "trueFalse": 100,
+    "multipleChoice": 100
+  }
+]

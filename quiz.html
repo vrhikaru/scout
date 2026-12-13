@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>童軍筆試練習｜專科章與高級考驗題庫</title>
+    <link rel="stylesheet" href="training.css">
+    <style>
+
+        .hidden { display: none !important; }
+        html, body { font-family: 'Microsoft JhengHei', sans-serif; background-color: #f0f4f0; -webkit-text-size-adjust: 100%; margin: 0; padding: 0; }
+        button, input { -webkit-appearance: none !important; appearance: none !important; -webkit-tap-highlight-color: transparent; outline: none; cursor: pointer; }
+        @media (hover: none) {
+            .hover\:bg-green-50:hover, .hover\:bg-blue-50:hover, .hover\:bg-red-50:hover { background-color: transparent !important; }
+            .hover\:scale-105:hover { transform: none !important; }
+        }
+        .question-diagram { display: block; width: 100%; max-width: 420px; height: auto; margin: 16px auto; }
+        .question-image { display: block; width: 100%; height: auto; margin: 1rem 0; background: white; }
+        .ans-btn, .p-ans-btn { overflow-wrap: anywhere; }
+        .correct { color: #15803d !important; background-color: #dcfce7 !important; border-color: #15803d !important; font-weight: bold; }
+        .wrong { color: #b91c1c !important; background-color: #fee2e2 !important; border-color: #b91c1c !important; font-weight: bold; }
+        .selected { border: 2px solid #166534 !important; background-color: #f0fdf4 !important; }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- 頂部導覽列 -->
+    <nav class="bg-green-700 text-white shadow-md">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="flex items-center justify-between h-14">
+                <div class="font-bold text-lg tracking-wide hidden sm:block">🏕️ 童軍測驗與訓練中心</div>
+                <div class="flex space-x-2 w-full sm:w-auto justify-center">
+                    <a href="index.html" class="bg-green-900 px-3 py-2 rounded-md text-sm font-bold shadow-inner">考驗進程</a>
+                    <a href="quiz.html" class="px-3 py-2 text-sm">題庫練習</a>
+                    <a href="measure_quiz.html" class="hover:bg-green-600 px-3 py-2 rounded-md text-sm font-medium transition">估測筆試</a>
+                    <a href="estimation_tool.html" class="hover:bg-green-600 px-3 py-2 rounded-md text-sm font-medium transition">永備尺實作</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="p-4 md:p-8">
+        <div id="app" class="max-w-3xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden mt-4">
+            
+            <!-- 首頁：選擇題庫與模式 -->
+            <div id="start-screen" class="p-8 text-center">
+                <h1 class="text-2xl md:text-3xl font-bold text-green-800 mb-4">童軍筆試應考練習</h1>
+                <p class="text-gray-600 mb-8">選擇科目，開始單題練習或 20 題模擬測驗。</p>
+                
+                <p class="text-sm text-gray-500 mb-6">高級考驗題目與答案依提供的題庫整理，適合應考複習。急救實作請依教練指導與最新訓練操作。</p>
+                <div id="bank-list" class="space-y-6">
+
+                </div>
+            </div>
+
+            <!-- 單題抽背練習畫面 -->
+            <div id="practice-screen" class="hidden p-6">
+                <div class="flex justify-between items-center mb-6 border-b pb-4">
+                    <span class="text-blue-700 font-bold" id="practice-title">練習模式</span>
+                    <span class="text-gray-500 font-medium">已練習: <span id="practice-count">0</span> 題 | 答對: <span id="practice-correct" class="text-green-600">0</span> 題</span>
+                </div>
+                
+                <div id="practice-question-container" class="space-y-4"></div>
+                <div id="practice-feedback" class="mt-4 hidden p-4 rounded-lg text-lg font-bold text-center"></div>
+
+                <div class="mt-8 flex justify-between gap-4">
+                    <button onclick="window.quizManager.quitPractice()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-3 rounded-lg w-1/3 transition">結束練習</button>
+                    <button id="btn-next-practice" onclick="window.quizManager.nextPracticeQuestion()" class="hidden bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg w-2/3 shadow-md transition">下一題 ➔</button>
+                </div>
+            </div>
+
+            <!-- 模擬測驗畫面 -->
+            <div id="quiz-screen" class="hidden p-6">
+                <div class="flex justify-between items-center mb-6 border-b pb-4">
+                    <span class="text-green-800 font-bold text-lg" id="quiz-title">測驗科目</span>
+                    <span class="text-gray-600 font-bold">進度: <span id="progress-text" class="text-blue-600">0/20</span></span>
+                </div>
+                
+                <div id="questions-container" class="space-y-8"></div>
+
+                <div class="mt-10 flex justify-center gap-4">
+                    <button id="btn-submit-quiz" onclick="window.quizManager.submitQuiz()" class="bg-gray-800 hover:bg-black text-white font-bold py-3 px-10 rounded-lg shadow-md transition">📝 提交測驗對答案</button>
+                    <button id="btn-back-result" onclick="window.quizManager.backToResult()" class="hidden bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-10 rounded-lg transition">🔙 返回成績板</button>
+                </div>
+            </div>
+
+            <!-- 結果畫面 -->
+            <div id="result-screen" class="hidden p-8 text-center">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">測驗結束！</h2>
+                <p class="text-gray-500 mb-2">本次得分</p>
+                <div class="text-6xl font-black text-green-600 mb-4" id="final-score">0</div>
+                <p class="text-xl text-gray-700 mb-8" id="score-comment"></p>
+                
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <button onclick="window.quizManager.reviewQuiz()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg shadow-md transition">👀 查看解答</button>
+                    <button onclick="window.quizManager.retryQuiz()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-lg shadow-md transition">🔄 再測一次</button>
+                    <button onclick="location.reload()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 px-8 rounded-lg transition">🏠 回首頁</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="advanced-questions.js"></script>
+    <script>
+        var QuizManager = function() {
+            this.currentBankId = null;
+            this.currentQuestions = [];
+            this.userAnswers = {};
+            this.isSubmitted = false;
+            
+            // 練習模式專用變數
+            this.currentPracticeQuestion = null;
+            this.practiceCount = 0;
+            this.practiceCorrect = 0;
+            this.isPracticeAnswered = false;
+        };
+
+        /* ============================
+           共用功能
+           ============================ */
+        QuizManager.prototype.hideAllScreens = function() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('practice-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+        };
+
+        /* ============================
+           單題抽背練習模式
+           ============================ */
+        QuizManager.prototype.startPractice = function(bankId) {
+            this.currentBankId = bankId;
+            var bank = questionBanks[this.currentBankId];
+            document.getElementById('practice-title').innerText = bank.title + ' (單題練習)';
+            
+            this.practiceCount = 0;
+            this.practiceCorrect = 0;
+            this.practiceQueue = [];
+            this.updatePracticeStats();
+            this.hideAllScreens();
+            document.getElementById('practice-screen').classList.remove('hidden');
+            this.nextPracticeQuestion();
+        };
+
+        QuizManager.prototype.nextPracticeQuestion = function() {
+            this.isPracticeAnswered = false;
+            document.getElementById('practice-feedback').classList.add('hidden');
+            document.getElementById('btn-next-practice').classList.add('hidden');
+            
+            var bank = questionBanks[this.currentBankId];
+            if (!this.practiceQueue || !this.practiceQueue.length) this.practiceQueue = this.shuffle(bank.questions);
+            this.currentPracticeQuestion = this.practiceQueue.pop();
+            
+            this.renderPracticeQuestion();
+        };
+
+        QuizManager.prototype.renderPracticeQuestion = function() {
+            var container = document.getElementById('practice-question-container');
+            container.innerHTML = '';
+            
+            var q = this.currentPracticeQuestion;
+            var qDiv = document.createElement('div');
+            qDiv.className = 'bg-gray-50 p-6 rounded-lg border border-gray-200 shadow-sm';
+            
+            var optionsHtml = '';
+            if (q.type === 'TF') {
+                optionsHtml = 
+                    '<div class="flex gap-4 mt-4">' +
+                        '<button onclick="window.quizManager.selectPracticeAnswer(true)" id="p-opt-true" class="p-ans-btn flex-1 border-2 border-gray-300 rounded-lg px-6 py-4 text-lg hover:bg-green-50 transition">○ 正確</button>' +
+                        '<button onclick="window.quizManager.selectPracticeAnswer(false)" id="p-opt-false" class="p-ans-btn flex-1 border-2 border-gray-300 rounded-lg px-6 py-4 text-lg hover:bg-red-50 transition">╳ 錯誤</button>' +
+                    '</div>';
+            } else {
+                optionsHtml = '<div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">';
+                for (var oIdx = 0; oIdx < q.o.length; oIdx++) {
+                    optionsHtml += 
+                        '<button onclick="window.quizManager.selectPracticeAnswer(' + oIdx + ')" id="p-opt-' + oIdx + '" class="p-ans-btn text-left border-2 border-gray-300 rounded-lg px-4 py-3 text-lg hover:bg-blue-50 transition">' +
+                            '(' + (oIdx + 1) + ') ' + this.escapeHtml(q.o[oIdx]) +
+                        '</button>';
+                }
+                optionsHtml += '</div>';
+            }
+
+            var typeLabel = q.type === 'TF' ? '是非' : '選擇';
+            qDiv.innerHTML = 
+                '<p class="text-xl font-medium mb-2"><span class="text-blue-600 font-bold">[' + typeLabel + '題]</span></p>' + 
+                this.questionContent(q) + 
+                optionsHtml;
+                
+            container.appendChild(qDiv);
+        };
+
+        QuizManager.prototype.selectPracticeAnswer = function(ans) {
+            if (this.isPracticeAnswered) return;
+            this.isPracticeAnswered = true;
+            this.practiceCount++;
+            
+            var q = this.currentPracticeQuestion;
+            var isCorrect = (ans === q.a);
+            
+            if (isCorrect) {
+                this.practiceCorrect++;
+            }
+            this.updatePracticeStats();
+            
+            var feedbackBox = document.getElementById('practice-feedback');
+            feedbackBox.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800');
+            
+            if (q.type === 'TF') {
+                document.getElementById('p-opt-' + q.a).classList.add('correct');
+                if (!isCorrect) document.getElementById('p-opt-' + ans).classList.add('wrong');
+            } else {
+                document.getElementById('p-opt-' + q.a).classList.add('correct');
+                if (!isCorrect) document.getElementById('p-opt-' + ans).classList.add('wrong');
+            }
+
+            if (isCorrect) {
+                feedbackBox.classList.add('bg-green-100', 'text-green-800');
+                feedbackBox.innerText = "🎉 答對了！";
+            } else {
+                feedbackBox.classList.add('bg-red-100', 'text-red-800');
+                var correctText = q.type === 'TF' ? (q.a ? "○ 正確" : "╳ 錯誤") : "(" + (q.a + 1) + ") " + q.o[q.a];
+                feedbackBox.innerHTML = "❌ 答錯了！<br>正確答案是：<span class='text-black font-black'>" + this.escapeHtml(correctText) + "</span>";
+            }
+            
+            document.getElementById('btn-next-practice').classList.remove('hidden');
+        };
+
+        QuizManager.prototype.updatePracticeStats = function() {
+            document.getElementById('practice-count').innerText = this.practiceCount;
+            document.getElementById('practice-correct').innerText = this.practiceCorrect;
+        };
+
+        QuizManager.prototype.quitPractice = function() {
+            if(confirm("確定要結束練習並返回首頁嗎？")) {
+                this.hideAllScreens();
+                document.getElementById('start-screen').classList.remove('hidden');
+            }
+        };
+
+        /* ============================
+           模擬測驗 (20題)
+           ============================ */
+        QuizManager.prototype.startQuiz = function(bankId) {
+            this.currentBankId = bankId;
+            this.retryQuiz();
+        };
+
+        QuizManager.prototype.retryQuiz = function() {
+            this.isSubmitted = false;
+            this.userAnswers = {};
+            
+            var bank = questionBanks[this.currentBankId];
+            document.getElementById('quiz-title').innerText = bank.title;
+            
+            var shuffled = this.shuffle(bank.questions);
+            this.currentQuestions = shuffled.slice(0, 20);
+            
+            this.hideAllScreens();
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            
+            document.getElementById('btn-submit-quiz').classList.remove('hidden');
+            document.getElementById('btn-back-result').classList.add('hidden');
+            
+            this.renderQuestions();
+            window.scrollTo(0, 0);
+        };
+
+        QuizManager.prototype.renderQuestions = function() {
+            var container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            
+            for (var index = 0; index < this.currentQuestions.length; index++) {
+                var q = this.currentQuestions[index];
+                var qDiv = document.createElement('div');
+                qDiv.className = 'bg-gray-50 p-5 rounded-lg border border-gray-200 shadow-sm';
+                
+                var optionsHtml = '';
+                if (q.type === 'TF') {
+                    optionsHtml = 
+                        '<div class="flex gap-4 mt-4">' +
+                            '<button onclick="window.quizManager.selectAnswer(' + index + ', true)" id="q' + index + '-true" class="ans-btn flex-1 border-2 border-gray-300 rounded-lg px-4 py-3 text-lg transition">○ 正確</button>' +
+                            '<button onclick="window.quizManager.selectAnswer(' + index + ', false)" id="q' + index + '-false" class="ans-btn flex-1 border-2 border-gray-300 rounded-lg px-4 py-3 text-lg transition">╳ 錯誤</button>' +
+                        '</div>';
+                } else {
+                    optionsHtml = '<div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">';
+                    for (var oIdx = 0; oIdx < q.o.length; oIdx++) {
+                        optionsHtml += 
+                            '<button onclick="window.quizManager.selectAnswer(' + index + ', ' + oIdx + ')" id="q' + index + '-opt' + oIdx + '" class="ans-btn text-left border-2 border-gray-300 rounded-lg px-4 py-3 text-md transition">' +
+                                '(' + (oIdx + 1) + ') ' + this.escapeHtml(q.o[oIdx]) +
+                            '</button>';
+                    }
+                    optionsHtml += '</div>';
+                }
+
+                var typeLabel = q.type === 'TF' ? '是非' : '選擇';
+                qDiv.innerHTML = 
+                    '<p class="text-lg font-medium text-gray-800 leading-relaxed">' +
+                        '<span class="text-blue-600 font-bold mr-1">Q' + (index+1) + '.</span> ' +
+                        '<span class="text-sm bg-gray-200 text-gray-600 px-2 py-1 rounded mr-2">' + typeLabel + '</span>' +
+                        (q.image ? '原題 ' + q.sourceNumber + '（第 ' + q.sourcePage + ' 頁）' : this.escapeHtml(q.q)) +
+                    '</p>' +
+                    (q.image ? this.questionContent(q) : '') +
+                    optionsHtml;
+                container.appendChild(qDiv);
+            }
+            this.updateProgress();
+        };
+
+        QuizManager.prototype.selectAnswer = function(qIdx, ans) {
+            if (this.isSubmitted) return;
+            this.userAnswers[qIdx] = ans;
+            
+            var targetId = typeof ans === 'boolean' ? 'q' + qIdx + '-' + ans : 'q' + qIdx + '-opt' + ans;
+            var parent = document.getElementById(targetId).parentElement;
+            
+            var buttons = parent.getElementsByClassName('ans-btn');
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove('selected');
+            }
+            
+            document.getElementById(targetId).classList.add('selected');
+            this.updateProgress();
+        };
+
+        QuizManager.prototype.updateProgress = function() {
+            var count = Object.keys(this.userAnswers).length;
+            document.getElementById('progress-text').innerText = count + '/' + this.currentQuestions.length;
+        };
+
+        QuizManager.prototype.submitQuiz = function() {
+            var total = this.currentQuestions.length;
+            if (Object.keys(this.userAnswers).length < total) {
+                if (!confirm('您還有題目未作答，確定要提早交卷嗎？')) return;
+            }
+
+            this.isSubmitted = true;
+            var score = 0;
+            var scorePerQuestion = 100 / total;
+
+            for (var index = 0; index < this.currentQuestions.length; index++) {
+                var q = this.currentQuestions[index];
+                var userAns = this.userAnswers[index];
+                var isCorrect = (userAns === q.a);
+                if (isCorrect) score += scorePerQuestion;
+
+                if (q.type === 'TF') {
+                    document.getElementById('q' + index + '-' + q.a).classList.add('correct');
+                    if (userAns !== undefined && !isCorrect) {
+                        document.getElementById('q' + index + '-' + userAns).classList.add('wrong');
+                    }
+                } else {
+                    document.getElementById('q' + index + '-opt' + q.a).classList.add('correct');
+                    if (userAns !== undefined && !isCorrect) {
+                        document.getElementById('q' + index + '-opt' + userAns).classList.add('wrong');
+                    }
+                }
+            }
+            this.showResult(Math.round(score));
+        };
+
+        QuizManager.prototype.showResult = function(score) {
+            this.hideAllScreens();
+            document.getElementById('result-screen').classList.remove('hidden');
+            document.getElementById('final-score').innerText = score;
+            
+            var comment = "";
+            if (score >= 90) comment = "🥇 卓越表現！您已經完全掌握本科目！";
+            else if (score >= 70) comment = "🥈 優秀！繼續練習一定能通過考驗！";
+            else if (score >= 60) comment = "🥉 驚險及格，建議將錯誤的題目再複習幾次。";
+            else comment = "💪 再接再厲！快點選查看分解找出盲點。";
+            
+            document.getElementById('score-comment').innerText = comment;
+            window.scrollTo(0, 0);
+        };
+
+        /* 查看解答功能 */
+        QuizManager.prototype.reviewQuiz = function() {
+            this.hideAllScreens();
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            
+            document.getElementById('btn-submit-quiz').classList.add('hidden');
+            document.getElementById('btn-back-result').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        };
+
+        /* 返回成績板功能 */
+        QuizManager.prototype.backToResult = function() {
+            this.hideAllScreens();
+            document.getElementById('result-screen').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        };
+
+
+        QuizManager.prototype.escapeHtml = function(value) {
+            return String(value).replace(/[&<>"']/g, function(c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; });
+        };
+        QuizManager.prototype.questionContent = function(q) {
+            var content = '<p class="text-lg text-gray-800 leading-relaxed">' + this.escapeHtml(q.q) + '</p>';
+            if (q.diagram) content += '<img class="question-diagram" src="' + q.diagram + '" alt="估測題附圖">';
+            if (!q.image) return content;
+            var illustrated = /如右圖|如下圖|如左圖|下圖/.test(q.q);
+            return content + '<details' + (illustrated && !q.diagram ? ' open' : '') + ' class="mt-3"><summary class="text-sm text-green-800 cursor-pointer">查看原題圖文（原題 ' + q.sourceNumber + '・第 ' + q.sourcePage + ' 頁）</summary><a href="' + q.image + '" target="_blank" rel="noopener" title="放大原題圖文"><img class="question-image" src="' + q.image + '" alt="已遮去答案的原題圖文，點擊可放大" loading="lazy"></a></details>';
+        };
+        QuizManager.prototype.shuffle = function(items) {
+            var result = items.slice();
+            for (var i = result.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var tmp = result[i]; result[i] = result[j]; result[j] = tmp;
+            }
+            return result;
+        };
+        QuizManager.prototype.renderBankList = function() {
+            var list = document.getElementById('bank-list');
+            Object.keys(questionBanks).forEach(function(id) {
+                var bank = questionBanks[id];
+                var card = document.createElement('section');
+                if (id === 'hygiene') card.id = 'specialty';
+                card.className = 'bg-green-50 p-4 rounded-xl border border-green-100';
+                var title = document.createElement('h2');
+                title.className = 'text-lg font-bold text-green-800 mb-3';
+                title.textContent = bank.title;
+                card.appendChild(title);
+                var count = document.createElement('p');
+                count.className = 'text-sm text-gray-600 mb-3';
+                count.textContent = '共 ' + bank.questions.length + ' 題';
+                card.appendChild(count);
+                var buttons = document.createElement('div');
+                buttons.className = 'flex flex-col sm:flex-row justify-center gap-4';
+                [['📖 單題抽背練習', 'startPractice'], ['📝 模擬測驗 (20題)', 'startQuiz']].forEach(function(item) {
+                    var button = document.createElement('button');
+                    button.textContent = item[0];
+                    button.className = 'bg-green-700 hover:bg-green-800 text-white font-bold py-3 px-6 rounded-lg shadow-md transition';
+                    button.onclick = function() { window.quizManager[item[1]](id); };
+                    buttons.appendChild(button);
+                });
+                card.appendChild(buttons); list.appendChild(card);
+            });
+        };
+
+        window.quizManager = new QuizManager();
+        window.quizManager.renderBankList();
+        var requested = new URLSearchParams(location.search);
+        if (questionBanks[requested.get('bank')]) {
+            if (requested.get('mode') === 'quiz') window.quizManager.startQuiz(requested.get('bank'));
+            else window.quizManager.startPractice(requested.get('bank'));
+        }
+    </script>
+</body>
+</html>
