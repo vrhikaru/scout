@@ -33,10 +33,10 @@
             <!-- 首頁：選擇題庫與模式 -->
             <div id="start-screen" class="p-8 text-center">
                 <h2 class="text-2xl md:text-3xl font-bold text-green-800 mb-4">童軍筆試應考練習</h2>
-                <p class="text-gray-600 mb-8">選擇科目，開始單題練習或 20 題模擬測驗。</p>
+                <p class="text-gray-600 mb-8">選擇考驗類別與科目，開始單題練習或 20 題模擬測驗。</p>
 
-                <p class="text-sm text-gray-500 mb-6">高級考驗題目與答案依提供的題庫整理，適合應考複習。急救實作請依教練指導與最新訓練操作。</p>
-                <div id="bank-list" class="space-y-6">
+                <p class="text-sm text-gray-500 mb-6">題目與答案依標示的原檔版本整理，供應考複習；不表示已完成最新知識校訂。急救與技能實作請配合教練指導。</p>
+                <div class="bank-toolbar"><div class="bank-filters" role="group" aria-label="題庫類別"><button type="button" data-category="all" aria-pressed="true">全部題庫</button><button type="button" data-category="advanced" aria-pressed="false">高級考驗</button><button type="button" data-category="specialty" aria-pressed="false">專科章</button></div><label class="bank-search" for="bank-search">搜尋科目<input id="bank-search" type="search" placeholder="例如：星象、無線電" autocomplete="off"></label></div><p id="bank-filter-status" class="bank-filter-status" aria-live="polite"></p><p class="bank-guide"><a href="recitation.html">諾規銘逐句背誦與默寫 ↗</a> · 專科章依 114 年 11 月原檔答案整理，填充、問答與原檔有缺漏的題目另提供原題自我對照。</p><div id="bank-list" class="space-y-6">
 
                 </div>
             </div>
@@ -85,12 +85,13 @@
                     <button onclick="location.reload()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 px-8 rounded-lg transition">回科目選單</button>
                 </div>
             </div>
+            <div id="review-screen" class="hidden"><div class="review-heading"><h2 id="review-bank-title"></h2><button onclick="window.quizManager.exitReview()">返回科目選單</button></div><p class="review-instructions">此區保留填充、簡答、圖表與無法可靠自動計分的原題。請閱讀原題，於紙上練習，再自行核對參考內容；不計入 20 題模擬測驗。</p><div id="review-content"></div></div>
         </div>
     </div>
 
-<footer><a class="brand" href="index.html" aria-label="回到童軍考驗準備站首頁">♧ 童軍考驗準備站</a><p>日行一善・準備・人生以服務為目的</p><span>自主練習與進程參考網站</span></footer>
+    <footer><a class="brand" href="index.html" aria-label="回到童軍考驗準備站首頁">♧ 童軍考驗準備站</a><p>日行一善・準備・人生以服務為目的</p><span>自主練習與進程參考網站</span></footer>
     <script src="questions.js"></script>
-    <script src="advanced-questions.js"></script>
+    <script src="advanced-questions.js"></script><script src="specialty-questions.js"></script>
     <script>
         var QuizManager = function() {
             this.currentBankId = null;
@@ -109,6 +110,7 @@
            共用功能
            ============================ */
         QuizManager.prototype.hideAllScreens = function() {
+            document.getElementById('review-screen').classList.add('hidden');
             document.getElementById('start-screen').classList.add('hidden');
             document.getElementById('quiz-screen').classList.add('hidden');
             document.getElementById('practice-screen').classList.add('hidden');
@@ -386,10 +388,13 @@
         };
         QuizManager.prototype.questionContent = function(q) {
             var content = '<p class="text-lg text-gray-800 leading-relaxed">' + this.escapeHtml(q.q) + '</p>';
-            if (q.diagram) content += '<img class="question-diagram" src="' + q.diagram + '" alt="估測題附圖">';
+            var figures = q.diagrams || (q.diagram ? [q.diagram] : []);
+            figures.forEach(function(path) { content += '<img class="question-diagram" src="' + path + '" alt="原題附圖" loading="lazy">'; });
             if (!q.image) return content;
-            var illustrated = /如右圖|如下圖|如左圖|下圖/.test(q.q);
-            return content + '<details' + (illustrated && !q.diagram ? ' open' : '') + ' class="mt-3"><summary class="text-sm text-green-800 cursor-pointer">查看原題圖文（原題 ' + q.sourceNumber + '・第 ' + q.sourcePage + ' 頁）</summary><a href="' + q.image + '" target="_blank" rel="noopener" title="放大原題圖文"><img class="question-image" src="' + q.image + '" alt="已遮去答案的原題圖文，點擊可放大" loading="lazy"></a></details>';
+            var illustrated = /右圖|如下圖|左圖|下圖|如圖|圖T-/.test(q.q);
+            var originals = q.sourceImages || [q.image];
+            var images = originals.map(function(path) {return '<a href="' + path + '" target="_blank" rel="noopener" title="放大原題圖文"><img class="question-image" src="' + path + '" alt="已遮去答案的原題圖文，點擊可放大" loading="lazy"></a>';}).join('');
+            return content + '<details' + (illustrated && !figures.length ? ' open' : '') + ' class="mt-3"><summary class="text-sm text-green-800 cursor-pointer">查看原題圖文（原題 ' + q.sourceNumber + '・第 ' + q.sourcePage + ' 頁）</summary>' + images + '</details>';
         };
         QuizManager.prototype.shuffle = function(items) {
             var result = items.slice();
@@ -400,44 +405,62 @@
             return result;
         };
         QuizManager.prototype.renderBankList = function() {
-            var list = document.getElementById('bank-list');
-            Object.keys(questionBanks).sort(function(a,b) { return Number(!questionBanks[a].source) - Number(!questionBanks[b].source); }).forEach(function(id) {
-                var bank = questionBanks[id];
+            var list = document.getElementById('bank-list'); list.replaceChildren();
+            Object.keys(questionBanks).sort(function(a,b) {
+                var diff = Number(questionBanks[a].category === 'specialty') - Number(questionBanks[b].category === 'specialty');
+                return diff || String(questionBanks[a].source || a).localeCompare(String(questionBanks[b].source || b), 'zh-Hant', {numeric:true});
+            }).forEach(function(id) {
+                var bank = questionBanks[id], specialty = bank.category === 'specialty';
                 var card = document.createElement('section');
                 if (id === 'hygiene') card.id = 'specialty';
                 if (id === 'group') card.id = 'advanced-banks';
+                card.dataset.category = specialty ? 'specialty' : 'advanced'; card.dataset.title = bank.title;
                 card.className = 'bg-green-50 p-4 rounded-xl border border-green-100';
-                var title = document.createElement('h2');
-                title.className = 'text-lg font-bold text-green-800 mb-3';
-                title.textContent = bank.title.replace(/^[^\p{L}\p{N}]+/u, '');
-                card.appendChild(title);
-                var count = document.createElement('p');
-                count.className = 'text-sm text-gray-600 mb-3';
-                count.textContent = (bank.source ? '高級考驗 · ' : '專科章 · ') + '共 ' + bank.questions.length + ' 題';
-                card.appendChild(count);
-                var buttons = document.createElement('div');
-                buttons.className = 'flex flex-col sm:flex-row justify-center gap-4';
+                var title = document.createElement('h2'); title.textContent = bank.title.replace(/^[^\p{L}\p{N}]+/u, ''); card.appendChild(title);
+                var count = document.createElement('p'); count.textContent = (specialty ? '專科章 · ' : '高級考驗 · ') + bank.questions.length + ' 題自動計分' + (bank.version ? ' · ' + bank.version : ''); card.appendChild(count);
+                var buttons = document.createElement('div'); buttons.className = 'bank-actions';
                 [['單題抽背練習', 'startPractice'], ['模擬測驗 (20題)', 'startQuiz']].forEach(function(item) {
-                    var button = document.createElement('button');
-                    button.textContent = item[0];
-                    button.className = 'bg-green-700 hover:bg-green-800 text-white font-bold py-3 px-6 rounded-lg shadow-md transition';
-                    button.onclick = function() { window.quizManager[item[1]](id); };
-                    buttons.appendChild(button);
-                });
-                card.appendChild(buttons);
-                if (id === 'signals' || id === 'estimation') {
-                    var toolLink = document.createElement('a');
-                    toolLink.className = 'bank-tool-link';
-                    toolLink.href = id === 'signals' ? 'morse.html' : 'advanced.html#fieldwork';
-                    toolLink.textContent = id === 'signals' ? '訊號實作：摩斯碼練習 ↗' : '估測實作：永備尺與抽籤 ↗';
-                    card.appendChild(toolLink);
+                    var button = document.createElement('button'); button.type = 'button'; button.textContent = item[0]; button.onclick = function() { window.quizManager[item[1]](id); }; buttons.appendChild(button);
+                }); card.appendChild(buttons);
+                if (bank.review && bank.review.length) {
+                    var review = document.createElement('button'); review.type = 'button'; review.className = 'review-bank-button'; review.textContent = '原題自我對照（' + bank.review.length + ' 組）'; review.onclick = function() { window.quizManager.openReview(id); }; card.appendChild(review);
                 }
+                if (id === 'signals' || id === 'estimation') {
+                    var toolLink = document.createElement('a'); toolLink.className = 'bank-tool-link'; toolLink.href = id === 'signals' ? 'morse.html' : 'advanced.html#fieldwork'; toolLink.textContent = id === 'signals' ? '訊號實作：摩斯碼練習 ↗' : '估測實作：永備尺與抽籤 ↗'; card.appendChild(toolLink);
+                }
+                if (bank.sourceUrl) {var source = document.createElement('a'); source.className = 'bank-source-link'; source.href = bank.sourceUrl; source.target = '_blank'; source.rel = 'noopener'; source.textContent = '查看題庫原檔 ↗'; card.appendChild(source);}
                 list.appendChild(card);
             });
         };
+        QuizManager.prototype.openReview = function(bankId) {
+            this.currentBankId = bankId; var bank = questionBanks[bankId]; this.hideAllScreens();
+            document.getElementById('review-screen').classList.remove('hidden'); document.getElementById('review-bank-title').textContent = bank.title + '・原題自我對照';
+            var content = document.getElementById('review-content'); content.replaceChildren();
+            (bank.review || []).forEach(function(item) {
+                var card = document.createElement('article'); card.className = 'source-review-card';
+                var title = document.createElement('h3'); title.textContent = item.title; card.appendChild(title);
+                var note = document.createElement('p'); note.textContent = item.note + '（原檔第 ' + item.sourcePage + ' 頁起）'; card.appendChild(note);
+                if (item.prompt) {var prompt = document.createElement('p'); prompt.textContent = item.prompt; card.appendChild(prompt);}
+                var details = document.createElement('details'), summary = document.createElement('summary'); summary.textContent = '展開原題與參考內容'; details.appendChild(summary);
+                if (item.answer) {var answer = document.createElement('p'); answer.textContent = item.answer; details.appendChild(answer);}
+                item.images.forEach(function(path) {var link = document.createElement('a'); link.href = path; link.target = '_blank'; link.rel = 'noopener'; var image = document.createElement('img'); image.src = path; image.alt = item.title + '原題與參考圖文（可放大）'; image.loading = 'lazy'; link.appendChild(image); details.appendChild(link);}); card.appendChild(details); content.appendChild(card);
+            }); window.scrollTo(0,0);
+        };
+        QuizManager.prototype.exitReview = function() {this.hideAllScreens(); document.getElementById('start-screen').classList.remove('hidden'); window.scrollTo(0,0);};
+        function filterBanks() {
+            var category = document.querySelector('[data-category][aria-pressed="true"]').dataset.category;
+            var query = document.getElementById('bank-search').value.trim(); var count = 0;
+            document.querySelectorAll('#bank-list > section').forEach(function(card) {var visible = (category === 'all' || card.dataset.category === category) && card.dataset.title.includes(query); card.hidden = !visible; if (visible) count++;});
+            document.getElementById('bank-filter-status').textContent = count ? '顯示 ' + count + ' 個科目' : '沒有符合的科目，請試試其他關鍵字。';
+        }
+        function setBankCategory(category) {document.querySelectorAll('[data-category]').forEach(function(button) {if(button.tagName === 'BUTTON') button.setAttribute('aria-pressed',button.dataset.category === category);}); filterBanks();}
 
         window.quizManager = new QuizManager();
         window.quizManager.renderBankList();
+        document.querySelectorAll('button[data-category]').forEach(function(button) {button.onclick = function() {setBankCategory(button.dataset.category);};});
+        document.getElementById('bank-search').oninput = filterBanks;
+        function syncCategoryHash() {setBankCategory(location.hash === '#specialty' ? 'specialty' : location.hash === '#advanced-banks' ? 'advanced' : 'all');}
+        window.addEventListener('hashchange', syncCategoryHash); syncCategoryHash();
         var requested = new URLSearchParams(location.search);
         if (questionBanks[requested.get('bank')]) {
             if (requested.get('mode') === 'quiz') window.quizManager.startQuiz(requested.get('bank'));

@@ -1,0 +1,243 @@
+[
+  {
+    "key": "hygiene",
+    "title": "個人衛生",
+    "source": "01個人衛生專科章-筆試題庫-11411版.pdf",
+    "pages": 20,
+    "sourceObjectiveQuestions": 344,
+    "trueFalse": 100,
+    "multipleChoice": 244,
+    "reviewSections": 1,
+    "reviewQuestions": 0,
+    "issues": [
+      {
+        "section": "二、選擇題",
+        "sourceNumberGaps": [
+          13,
+          170,
+          171
+        ],
+        "sourceDuplicateNumbers": []
+      }
+    ]
+  },
+  {
+    "key": "publicHealth",
+    "title": "公共衛生",
+    "source": "02公共衛生專科章-筆試題庫-11411版.pdf",
+    "pages": 20,
+    "sourceObjectiveQuestions": 349,
+    "trueFalse": 99,
+    "multipleChoice": 250,
+    "reviewSections": 0,
+    "reviewQuestions": 0,
+    "issues": []
+  },
+  {
+    "key": "astronomy",
+    "title": "星象",
+    "source": "03星象專科章-筆試題庫-11411版.pdf",
+    "pages": 20,
+    "sourceObjectiveQuestions": 359,
+    "trueFalse": 50,
+    "multipleChoice": 308,
+    "reviewSections": 1,
+    "reviewQuestions": 2,
+    "issues": [
+      {
+        "section": "二、選擇題",
+        "page": 10,
+        "issue": "原檔含 #REF! 錯誤，保留原頁對照，不列入自動計分。"
+      },
+      {
+        "section": "二、選擇題",
+        "number": 310,
+        "page": 19,
+        "issue": "原題含無法辨識的選項，保留原題對照。"
+      },
+      {
+        "section": "二、選擇題",
+        "sourceNumberGaps": [
+          139
+        ],
+        "sourceDuplicateNumbers": []
+      }
+    ]
+  },
+  {
+    "key": "music",
+    "title": "音樂",
+    "source": "05音樂專科章-筆試題庫-11411版.pdf",
+    "pages": 6,
+    "sourceObjectiveQuestions": 200,
+    "trueFalse": 100,
+    "multipleChoice": 100,
+    "reviewSections": 0,
+    "reviewQuestions": 0,
+    "issues": []
+  },
+  {
+    "key": "photography",
+    "title": "攝影",
+    "source": "06攝影專科章-筆試題庫-11411版.pdf",
+    "pages": 17,
+    "sourceObjectiveQuestions": 333,
+    "trueFalse": 100,
+    "multipleChoice": 233,
+    "reviewSections": 1,
+    "reviewQuestions": 0,
+    "issues": []
+  },
+  {
+    "key": "safety",
+    "title": "安全",
+    "source": "08安全專科章-筆試題庫-11411版.pdf",
+    "pages": 22,
+    "sourceObjectiveQuestions": 381,
+    "trueFalse": 134,
+    "multipleChoice": 247,
+    "reviewSections": 0,
+    "reviewQuestions": 0,
+    "issues": [
+      {
+        "section": "二、選擇題",
+        "sourceNumberGaps": [
+          56
+        ],
+        "sourceDuplicateNumbers": []
+      }
+    ]
+  },
+  {
+    "key": "earthScience",
+    "title": "地球科學",
+    "source": "09地球科學專科章-筆試題庫-11411版.pdf",
+    "pages": 10,
+    "sourceObjectiveQuestions": 120,
+    "trueFalse": 20,
+    "multipleChoice": 100,
+    "reviewSections": 1,
+    "reviewQuestions": 0,
+    "issues": []
+  },
+  {
+    "key": "radio",
+    "title": "無線電",
+    "source": "11無線電專科章-筆試題庫-11411.pdf",
+    "pages": 39,
+    "sourceObjectiveQuestions": 570,
+    "trueFalse": 0,
+    "multipleChoice": 570,
+    "reviewSections": 0,
+    "reviewQuestions": 0,
+    "issues": []
+  },
+  {
+    "key": "computerRepair",
+    "title": "電腦維修",
+    "source": "12電腦維修專科章-筆試題庫-11411版.pdf",
+    "pages": 8,
+    "sourceObjectiveQuestions": 140,
+    "trueFalse": 35,
+    "multipleChoice": 105,
+    "reviewSections": 0,
+    "reviewQuestions": 0,
+    "issues": []
+  },
+  {
+    "key": "painting",
+    "title": "繪畫",
+    "source": "14繪畫專科章-筆試題庫-11411版.pdf",
+    "pages": 7,
+    "sourceObjectiveQuestions": 120,
+    "trueFalse": 0,
+    "multipleChoice": 120,
+    "reviewSections": 1,
+    "reviewQuestions": 0,
+    "issues": []
+  },
+  {
+    "key": "fitness",
+    "title": "體適能",
+    "source": "15體適能專科章-筆試題庫-11411版.pdf",
+    "pages": 15,
+    "sourceObjectiveQuestions": 298,
+    "trueFalse": 128,
+    "multipleChoice": 170,
+    "reviewSections": 0,
+    "reviewQuestions": 0,
+    "issues": []
+  },
+  {
+    "key": "citizen",
+    "title": "社區公民",
+    "source": "17社區公民專科章-筆試題庫-11411版.pdf",
+    "pages": 17,
+    "sourceObjectiveQuestions": 283,
+    "trueFalse": 50,
+    "multipleChoice": 233,
+    "reviewSections": 1,
+    "reviewQuestions": 0,
+    "issues": []
+  },
+  {
+    "key": "nationalCitizen",
+    "title": "國家公民",
+    "source": "18國家公民專科章-筆試題庫-11411版.pdf",
+    "pages": 21,
+    "sourceObjectiveQuestions": 299,
+    "trueFalse": 50,
+    "multipleChoice": 249,
+    "reviewSections": 1,
+    "reviewQuestions": 0,
+    "issues": []
+  },
+  {
+    "key": "bicycleRepair",
+    "title": "自行車修護",
+    "source": "19自行車修護專科章 -筆試題庫-11411版.pdf",
+    "pages": 9,
+    "sourceObjectiveQuestions": 154,
+    "trueFalse": 100,
+    "multipleChoice": 54,
+    "reviewSections": 1,
+    "reviewQuestions": 0,
+    "issues": []
+  },
+  {
+    "key": "electrician",
+    "title": "電工",
+    "source": "20電工專科章-筆試題庫-11411.pdf",
+    "pages": 9,
+    "sourceObjectiveQuestions": 137,
+    "trueFalse": 0,
+    "multipleChoice": 137,
+    "reviewSections": 1,
+    "reviewQuestions": 0,
+    "issues": []
+  },
+  {
+    "key": "ballSports",
+    "title": "球類",
+    "source": "21球類專科章-筆試題庫-11411版.pdf",
+    "pages": 11,
+    "sourceObjectiveQuestions": 236,
+    "trueFalse": 75,
+    "multipleChoice": 161,
+    "reviewSections": 0,
+    "reviewQuestions": 0,
+    "issues": []
+  },
+  {
+    "key": "environment",
+    "title": "環境保護",
+    "source": "22環境保護專科章-筆試題庫-11411版.pdf",
+    "pages": 25,
+    "sourceObjectiveQuestions": 398,
+    "trueFalse": 50,
+    "multipleChoice": 348,
+    "reviewSections": 1,
+    "reviewQuestions": 0,
+    "issues": []
+  }
+]
